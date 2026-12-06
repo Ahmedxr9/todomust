@@ -1,0 +1,39 @@
+schema: spec-driven
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+context: |
+  TodoMust is a 2-week MVP built by a three-person student team.
+  Backend: Python 3.13, FastAPI, SQLAlchemy 2 async, PostgreSQL 16.
+  Frontend: React 19, Vite, TypeScript, TanStack Query, Recharts.
+  The interface and API messages must support both English and Russian,
+  with the user's locale stored on the account.
+  The administrator role has full control over user data, and every
+  administrative read or write must be recorded in the audit log.
+  Scope is locked: no recurring sessions, PDF reports, Redis/Celery,
+  or email-based password reset in this release.
+  Plans and acceptance criteria live in docs/plan_projects.md.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
