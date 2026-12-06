@@ -1,0 +1,37 @@
+{
+  "title": "Schedule",
+  "subtitle": "Concrete time blocks for your tasks. Click an hour to plan it.",
+  "weekOf": "Week of {{date}}",
+  "today": "Today",
+  "prevWeek": "Previous week",
+  "nextWeek": "Next week",
+  "newSession": "New session",
+  "fields": {
+    "task": "Task",
+    "date": "Date",
+    "start": "Start",
+    "end": "End"
+  },
+  "chooseTask": "Choose a task…",
+  "create": "Create session",
+  "noTasks": "Create a task first to schedule a session.",
+  "overlapWarning": "This session overlaps {{count}} other session(s).",
+  "overlapsTitle": "Overlap warning",
+  "markDone": "Mark done",
+  "markMissed": "Mark missed",
+  "deleteSession": "Delete session",
+  "statuses": {
+    "PLANNED": "Planned",
+    "DONE": "Done",
+    "MISSED": "Missed"
+  },
+  "empty": "No sessions this week.",
+  "details": "Session details",
+  "actualMinutes": "Actual minutes",
+  "invalidRange": "End must be after start.",
+  "created": "Session scheduled.",
+  "updated": "Session updated.",
+  "deleted": "Session deleted.",
+  "legend": "Legend",
+  "selectTaskHint": "Select a task above, then click a slot to schedule it."
+}

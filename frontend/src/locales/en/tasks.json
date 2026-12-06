@@ -1,0 +1,51 @@
+{
+  "title": "Tasks",
+  "subtitle": "What you intend to do, independent of when you do it.",
+  "newTask": "New task",
+  "editTask": "Edit task",
+  "searchPlaceholder": "Search by title",
+  "filters": "Filters",
+  "fields": {
+    "title": "Title",
+    "description": "Description",
+    "category": "Category",
+    "priority": "Priority",
+    "estimate": "Estimated minutes",
+    "status": "Status"
+  },
+  "statuses": {
+    "TODO": "To do",
+    "IN_PROGRESS": "In progress",
+    "DONE": "Done",
+    "CANCELLED": "Cancelled"
+  },
+  "categories": {
+    "study": "Study",
+    "work": "Work",
+    "sport": "Sport",
+    "personal": "Personal"
+  },
+  "priorities": {
+    "low": "Low",
+    "normal": "Normal",
+    "high": "High"
+  },
+  "table": {
+    "title": "Title",
+    "category": "Category",
+    "priority": "Priority",
+    "status": "Status",
+    "created": "Created"
+  },
+  "schedule": "Schedule",
+  "empty": "No tasks match these filters.",
+  "emptyHint": "Create a task to start planning.",
+  "deleteTitle": "Delete task",
+  "deleteBody": "This also deletes every session scheduled for this task.",
+  "created": "Task created.",
+  "updated": "Task updated.",
+  "deleted": "Task deleted.",
+  "estimatePlaceholder": "e.g. 60",
+  "descriptionPlaceholder": "Optional details",
+  "titlePlaceholder": "What needs to be done?"
+}

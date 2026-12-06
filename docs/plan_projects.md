@@ -128,12 +128,14 @@ Every admin read or write of another user's data is recorded in `audit_log`
 ┌──────────────┐      ┌──────────────────┐      ┌──────────────┐
 │  React SPA   │─────▶│  FastAPI (API)   │─────▶│ PostgreSQL 16│
 │  Vite + TS   │      │  JWT + RBAC      │      └──────────────┘
-└──────────────┘      │  APScheduler     │─────▶ SMTP / Mailhog
+└──────────────┘      │  reminder        │─────▶ SMTP / Mailhog
+                      │  dispatcher      │
                       └──────────────────┘
 ```
 
 - **Backend:** Python 3.13, FastAPI, Pydantic v2, SQLAlchemy 2 (async) + asyncpg,
-  Alembic, PyJWT, argon2-cffi, APScheduler, aiosmtplib + Jinja2.
+  Alembic, PyJWT, argon2-cffi, aiosmtplib + Jinja2. APScheduler is only a
+  wake-up timer; the polling dispatcher owns delivery.
 - **Frontend:** React 19, Vite, TypeScript, TanStack Query, React Router,
   Tailwind + shadcn/ui, Recharts, i18next, react-hook-form + zod.
 - **Contract:** FastAPI OpenAPI → **orval** generates typed React Query hooks
@@ -321,7 +323,7 @@ cannot be inferred from code: EN/RU, 2-week MVP, audit every admin access.
 | Contract drift | Regenerate the client every evening; integration day |
 | Calendar UI takes longer than planned | Simple week grid, click-to-create, no drag-and-drop |
 | Email deliverability | Mailhog for the demo; in-app is the guaranteed channel |
-| APScheduler double-firing | Single API worker or a dedicated worker process |
+| Reminder double-send | Polling dispatcher with `FOR UPDATE SKIP LOCKED`; APScheduler only wakes it |
 | Admin access to user data looks unsafe | Immutable audit log; admin banner when viewing user data |
 | Russian translations lag behind | One locale file per feature; no translation of demo junk |
 

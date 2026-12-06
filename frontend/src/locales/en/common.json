@@ -1,0 +1,38 @@
+{
+  "appName": "TodoMust",
+  "tagline": "Plan it. Do it. See the difference.",
+  "nav": {
+    "dashboard": "Dashboard",
+    "tasks": "Tasks",
+    "schedule": "Schedule",
+    "admin": "Admin",
+    "users": "Users",
+    "audit": "Audit log"
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "close": "Close",
+    "retry": "Retry",
+    "search": "Search",
+    "reset": "Reset",
+    "confirm": "Confirm"
+  },
+  "language": "Language",
+  "signOut": "Sign out",
+  "loading": "Loading…",
+  "noData": "Nothing here yet.",
+  "error": "Something went wrong.",
+  "deleteConfirm": "Delete this permanently?",
+  "rowActions": "Actions",
+  "status": "Status",
+  "all": "All",
+  "page": "Page {{page}} of {{pages}}",
+  "previous": "Previous",
+  "next": "Next",
+  "yes": "Yes",
+  "no": "No"
+}

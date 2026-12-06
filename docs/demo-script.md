@@ -12,8 +12,8 @@ Seeded accounts:
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | `admin@todomust.local` | value from `.env` |
-| User | `demo@todomust.local` | value from `.env` |
+| Admin | `admin@todomust.dev` | value from `.env` |
+| User | `demo@todomust.dev` | value from `.env` |
 
 ## Script
 

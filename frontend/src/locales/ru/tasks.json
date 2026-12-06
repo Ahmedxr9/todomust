@@ -1,0 +1,51 @@
+{
+  "title": "Задачи",
+  "subtitle": "Что вы собираетесь сделать — независимо от того, когда.",
+  "newTask": "Новая задача",
+  "editTask": "Изменить задачу",
+  "searchPlaceholder": "Поиск по названию",
+  "filters": "Фильтры",
+  "fields": {
+    "title": "Название",
+    "description": "Описание",
+    "category": "Категория",
+    "priority": "Приоритет",
+    "estimate": "Оценка, минуты",
+    "status": "Статус"
+  },
+  "statuses": {
+    "TODO": "К выполнению",
+    "IN_PROGRESS": "В работе",
+    "DONE": "Готово",
+    "CANCELLED": "Отменено"
+  },
+  "categories": {
+    "study": "Учёба",
+    "work": "Работа",
+    "sport": "Спорт",
+    "personal": "Личное"
+  },
+  "priorities": {
+    "low": "Низкий",
+    "normal": "Обычный",
+    "high": "Высокий"
+  },
+  "table": {
+    "title": "Название",
+    "category": "Категория",
+    "priority": "Приоритет",
+    "status": "Статус",
+    "created": "Создано"
+  },
+  "schedule": "Запланировать",
+  "empty": "Нет задач по этим фильтрам.",
+  "emptyHint": "Создайте задачу, чтобы начать планировать.",
+  "deleteTitle": "Удалить задачу",
+  "deleteBody": "Вместе с задачей удалятся все запланированные сессии.",
+  "created": "Задача создана.",
+  "updated": "Задача обновлена.",
+  "deleted": "Задача удалена.",
+  "estimatePlaceholder": "напр. 60",
+  "descriptionPlaceholder": "Дополнительные детали",
+  "titlePlaceholder": "Что нужно сделать?"
+}

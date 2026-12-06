@@ -1,0 +1,19 @@
+{
+  "greeting": "Hello, {{name}}",
+  "subtitle": "Here is your plan at a glance.",
+  "openTasks": "Open tasks",
+  "doneTasks": "Completed",
+  "plannedToday": "Planned today",
+  "minutesToday": "Minutes planned today",
+  "today": "Today's schedule",
+  "upcoming": "Next up",
+  "noToday": "Nothing scheduled today.",
+  "taskProgress": "Task progress",
+  "quickLinks": "Quick actions",
+  "newTask": "New task",
+  "openSchedule": "Open schedule",
+  "manageUsers": "Manage users",
+  "completionRate": "Completion rate",
+  "minutes": "{{count}} min",
+  "openTasksHint": "To do or in progress"
+}

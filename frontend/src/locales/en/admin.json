@@ -1,0 +1,45 @@
+{
+  "users": {
+    "title": "Users",
+    "subtitle": "Manage accounts, roles, and access.",
+    "searchPlaceholder": "Search email or name",
+    "role": "Role",
+    "accountStatus": "Status",
+    "roles": {
+      "USER": "User",
+      "ADMIN": "Admin"
+    },
+    "statuses": {
+      "ACTIVE": "Active",
+      "BLOCKED": "Blocked"
+    },
+    "block": "Block",
+    "unblock": "Unblock",
+    "makeAdmin": "Make admin",
+    "makeUser": "Make user",
+    "resetPassword": "Reset password",
+    "resetTitle": "Reset password",
+    "newPassword": "New password",
+    "passwordHint": "At least 8 characters. Existing sessions are revoked.",
+    "confirmReset": "Reset password",
+    "empty": "No users match these filters.",
+    "created": "Joined",
+    "lastLogin": "Last login",
+    "never": "Never",
+    "updated": "User updated.",
+    "passwordReset": "Password reset.",
+    "error": "Could not update the user."
+  },
+  "audit": {
+    "title": "Audit log",
+    "subtitle": "Every administrative action on user data, newest first.",
+    "filterAction": "Filter by action",
+    "action": "Action",
+    "actor": "Actor",
+    "entity": "Entity",
+    "ip": "IP",
+    "time": "Time",
+    "empty": "No audit entries match these filters.",
+    "outcome": "Outcome"
+  }
+}

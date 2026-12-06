@@ -22,8 +22,10 @@ dist/
 .env.*.local
 
 # Generated
-frontend/openapi.json
-frontend/src/lib/api/generated/
+frontend/playwright-report/
+frontend/test-results/
+frontend/.playwright/
+*.db
 
 # Editors and OS
 .idea/
