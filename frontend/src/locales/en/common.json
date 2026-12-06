@@ -5,9 +5,15 @@
     "dashboard": "Dashboard",
     "tasks": "Tasks",
     "schedule": "Schedule",
+    "analytics": "Analytics",
+    "notifications": "Notifications",
+    "reports": "Reports",
+    "contact": "Contact",
     "admin": "Admin",
     "users": "Users",
-    "audit": "Audit log"
+    "audit": "Audit log",
+    "inbox": "Inbox",
+    "metrics": "Metrics"
   },
   "actions": {
     "save": "Save",

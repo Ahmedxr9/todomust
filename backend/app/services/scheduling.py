@@ -16,6 +16,7 @@ from app.schemas.sessions import (
     SessionOut,
     SessionUpdate,
 )
+from app.services import notifications as notification_service
 from app.services.tasks import get_owned_task
 
 
@@ -85,6 +86,7 @@ async def create_session(
     session.task = task
     db.add(session)
     await db.flush()
+    await notification_service.schedule_reminder(db, session, task.title)
     conflicts = await _find_conflicts(
         db, user.id, data.start_at, data.end_at, exclude_id=session.id
     )
@@ -124,6 +126,10 @@ async def update_session(
         session.actual_minutes = payload["actual_minutes"]
 
     await db.flush()
+    if "start_at" in payload:
+        await notification_service.schedule_reminder(
+            db, session, session.task.title if session.task is not None else ""
+        )
     conflicts = await _find_conflicts(
         db, session.user_id, new_start, new_end, exclude_id=session.id
     )
@@ -131,6 +137,7 @@ async def update_session(
 
 
 async def delete_session(db: AsyncSession, session: PlannedSession) -> None:
+    await notification_service.cancel_reminder(db, session.id)
     await db.delete(session)
     await db.flush()
 

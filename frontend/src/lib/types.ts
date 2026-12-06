@@ -76,3 +76,117 @@ export interface Page<T> {
   page: number;
   page_size: number;
 }
+
+// ---- analytics ----
+export interface PeriodCounts {
+  planned: number;
+  completed: number;
+  completion_rate: number;
+}
+
+export interface AnalyticsSummary {
+  today: PeriodCounts;
+  week: PeriodCounts;
+  streak_days: number;
+}
+
+export interface TrendBucket {
+  date: string;
+  planned: number;
+  completed: number;
+}
+
+export interface CategoryMinutes {
+  category: Category;
+  minutes: number;
+}
+
+export interface CategoryTime {
+  category: Category;
+  planned_minutes: number;
+  actual_minutes: number;
+}
+
+export interface TimeBreakdown {
+  planned_minutes: number;
+  actual_minutes: number;
+  difference: number;
+  missing_actual: number;
+  by_category: CategoryTime[];
+}
+
+// ---- notifications ----
+export type NotificationStatus = "PENDING" | "SENT" | "EXPIRED" | "CANCELLED";
+export type EmailStatus = "SKIPPED" | "SENT" | "FAILED";
+
+export interface AppNotification {
+  id: string;
+  session_id: string | null;
+  status: NotificationStatus;
+  channel: string;
+  title: string;
+  body: string;
+  scheduled_for: string;
+  sent_at: string | null;
+  read_at: string | null;
+  muted: boolean;
+  email_status: EmailStatus | null;
+  created_at: string;
+}
+
+export interface NotificationPage extends Page<AppNotification> {
+  unread_count: number;
+}
+
+export interface NotificationPreferences {
+  in_app: boolean;
+  email: boolean;
+}
+
+// ---- reports ----
+export type ReportType = "TASKS" | "SESSIONS";
+
+export interface Report {
+  id: string;
+  type: ReportType;
+  target_user_id: string;
+  from_at: string;
+  to_at: string;
+  locale: string;
+  created_at: string;
+}
+
+// ---- contact ----
+export type ContactStatus = "NEW" | "READ" | "REPLIED";
+
+export interface ContactMessage {
+  id: string;
+  name: string;
+  email: string;
+  subject: string;
+  body: string;
+  status: ContactStatus;
+  created_at: string;
+}
+
+// ---- monitoring ----
+export interface HealthStatus {
+  status: string;
+  database: string;
+}
+
+export interface Metrics {
+  from_date: string;
+  to_date: string;
+  total_accounts: number;
+  admins: number;
+  users: number;
+  active_accounts: number;
+  blocked_accounts: number;
+  new_registrations: number;
+  active_users: number;
+  tasks_created: number;
+  sessions_planned: number;
+  sessions_completed: number;
+  completion_rate: number;
+}

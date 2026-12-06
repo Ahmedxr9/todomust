@@ -18,6 +18,10 @@ export default defineConfig({
       url: "http://127.0.0.1:8000/health",
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,
+      env: {
+        RUN_REMINDER_DISPATCHER: "true",
+        REMINDER_POLL_SECONDS: "1",
+      },
     },
     {
       command: "npm run dev -- --host 127.0.0.1 --port 5173",

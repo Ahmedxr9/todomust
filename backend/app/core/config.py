@@ -37,6 +37,24 @@ class Settings(BaseSettings):
     default_locale: str = "en"
     supported_locales: tuple[str, ...] = ("en", "ru")
 
+    # Reminders and email
+    reminder_lead_minutes: int = 30
+    reminder_poll_seconds: int = 30
+    run_reminder_dispatcher: bool = False
+    smtp_host: str = "localhost"
+    smtp_port: int = 1025
+    smtp_from: str = "TodoMust <no-reply@todomust.dev>"
+    smtp_use_tls: bool = False
+    smtp_username: str | None = None
+    smtp_password: str | None = None
+
+    # Contact form abuse limits
+    contact_rate_limit: int = 5
+    contact_rate_window_seconds: int = 600
+
+    # Reports
+    report_max_days: int = 366
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]

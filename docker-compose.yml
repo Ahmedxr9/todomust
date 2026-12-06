@@ -42,6 +42,7 @@ services:
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
       SMTP_HOST: mailhog
       SMTP_PORT: 1025
+      SMTP_FROM: ${SMTP_FROM:-TodoMust <no-reply@todomust.dev>}
     command:
       - sh
       - -c
@@ -62,6 +63,24 @@ services:
       interval: 10s
       timeout: 5s
       retries: 10
+
+  worker:
+    build:
+      context: ./backend
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-todomust}:${POSTGRES_PASSWORD:-todomust}@db:5432/${POSTGRES_DB:-todomust}
+      REMINDER_LEAD_MINUTES: ${REMINDER_LEAD_MINUTES:-30}
+      REMINDER_POLL_SECONDS: ${REMINDER_POLL_SECONDS:-30}
+      SMTP_HOST: mailhog
+      SMTP_PORT: 1025
+      SMTP_FROM: ${SMTP_FROM:-TodoMust <no-reply@todomust.dev>}
+    command: ["python", "-m", "app.worker"]
+    depends_on:
+      db:
+        condition: service_healthy
+      api:
+        condition: service_healthy
 
   web:
     build:

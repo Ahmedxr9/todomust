@@ -19,7 +19,7 @@ import {
 } from "@/components/ui";
 import { useAuth } from "@/features/auth/AuthContext";
 import { ApiError, api } from "@/lib/api";
-import { formatDate, formatDateTime } from "@/lib/format";
+import { formatDate, formatDateTime, addDays, toDateInput } from "@/lib/format";
 import type { AccountStatus, Role, User } from "@/lib/types";
 
 export function AdminUsersPage() {
@@ -247,6 +247,29 @@ export function AdminUsersPage() {
                             }}
                           >
                             {t("admin:users.resetPassword")}
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={async () => {
+                              const today = new Date();
+                              try {
+                                await api.downloadReport(
+                                  "TASKS",
+                                  toDateInput(addDays(today, -29)),
+                                  toDateInput(today),
+                                  user.id,
+                                );
+                                await queryClient.invalidateQueries({ queryKey: ["audit"] });
+                              } catch (error) {
+                                toast.push(
+                                  error instanceof ApiError ? error.message : t("common:error"),
+                                  "danger",
+                                );
+                              }
+                            }}
+                          >
+                            {t("admin:users.exportTasks")}
                           </Button>
                         </div>
                       </td>

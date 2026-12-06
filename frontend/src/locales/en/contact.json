@@ -1,0 +1,14 @@
+{
+  "title": "Contact us",
+  "subtitle": "Tell us what is not working or what you would like to see next.",
+  "name": "Your name",
+  "email": "Email",
+  "subject": "Subject",
+  "body": "Message",
+  "bodyHint": "At least 10 characters.",
+  "send": "Send message",
+  "sending": "Sending…",
+  "sent": "Thanks, your message has been sent.",
+  "failed": "Could not send the message.",
+  "back": "Back to sign in"
+}

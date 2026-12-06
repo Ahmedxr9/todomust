@@ -1,0 +1,19 @@
+{
+  "title": "Notifications",
+  "subtitle": "Reminders for your planned sessions.",
+  "unread": "{{count}} unread",
+  "markAllRead": "Mark all as read",
+  "markRead": "Mark as read",
+  "empty": "No reminders yet. Plan a session at least 30 minutes ahead.",
+  "preferences": "Preferences",
+  "inApp": "In-app notifications",
+  "email": "Email reminders",
+  "emailHint": "Email is sent in your profile language. In-app always keeps the record.",
+  "saved": "Preferences saved.",
+  "allRead": "All notifications marked as read.",
+  "statuses": {
+    "SKIPPED": "Email off",
+    "SENT": "Sent",
+    "FAILED": "Email failed"
+  }
+}

@@ -25,19 +25,31 @@ import type {
 
 import type {
   AdminListUserTasksApiV1AdminUsersUserIdTasksGetParams,
+  CategoriesApiV1AnalyticsCategoriesGetParams,
+  ContactCreate,
+  ContactStatusUpdate,
+  ExportSessionsApiV1ReportsSessionsGetParams,
+  ExportTasksApiV1ReportsTasksGetParams,
   GetScheduleApiV1ScheduleGetParams,
   HTTPValidationError,
+  HistoryApiV1ReportsHistoryGetParams,
   ListAuditApiV1AdminAuditGetParams,
+  ListMessagesApiV1AdminContactMessagesGetParams,
+  ListNotificationsApiV1NotificationsGetParams,
   ListTasksApiV1TasksGetParams,
   ListUsersApiV1AdminUsersGetParams,
   LocaleUpdate,
   LoginRequest,
+  MetricsApiV1AdminMetricsGetParams,
+  NotificationPreferencesUpdate,
   PasswordResetRequest,
   RegisterRequest,
   SessionCreate,
   SessionUpdate,
   TaskCreate,
   TaskUpdate,
+  TimeApiV1AnalyticsTimeGetParams,
+  TrendApiV1AnalyticsTrendGetParams,
   UserUpdate
 } from './model';
 
@@ -55,14 +67,26 @@ import type {
 } from 'msw';
 
 import type {
-  HealthHealthGet200,
+  CategoryOut,
+  ContactOut,
+  ContactPage,
+  MarkAllReadApiV1NotificationsReadAllPost200,
+  Message,
+  MetricsOut,
+  NotificationOut,
+  NotificationPage,
+  NotificationPreferences,
   PageAuditOut,
+  PageReportOut,
   PageTaskOut,
   PageUserOut,
   ScheduleOut,
   SessionOut,
+  SummaryOut,
   TaskOut,
+  TimeOut,
   TokenResponse,
+  TrendOut,
   UserOut
 } from './model';
 
@@ -2420,10 +2444,1946 @@ export function useListAuditApiV1AdminAuditGet<TData = Awaited<ReturnType<typeof
 
 
 /**
+ * @summary Summary
+ */
+export type summaryApiV1AnalyticsSummaryGetResponse200 = {
+  data: SummaryOut
+  status: 200
+}
+    
+export type summaryApiV1AnalyticsSummaryGetResponseSuccess = (summaryApiV1AnalyticsSummaryGetResponse200) & {
+  headers: Headers;
+};
+;
+
+export type summaryApiV1AnalyticsSummaryGetResponse = (summaryApiV1AnalyticsSummaryGetResponseSuccess)
+
+export const getSummaryApiV1AnalyticsSummaryGetUrl = () => {
+
+
+  
+
+  return `/api/v1/analytics/summary`
+}
+
+export const summaryApiV1AnalyticsSummaryGet = async ( options?: RequestInit): Promise<summaryApiV1AnalyticsSummaryGetResponse> => {
+  
+  return orvalRequest<summaryApiV1AnalyticsSummaryGetResponse>(getSummaryApiV1AnalyticsSummaryGetUrl(),
+  {      
+    ...options,
+    method: 'GET'
+    
+    
+  }
+);}
+
+
+
+
+
+export const getSummaryApiV1AnalyticsSummaryGetQueryKey = () => {
+    return [
+    `/api/v1/analytics/summary`
+    ] as const;
+    }
+
+    
+export const getSummaryApiV1AnalyticsSummaryGetQueryOptions = <TData = Awaited<ReturnType<typeof summaryApiV1AnalyticsSummaryGet>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof summaryApiV1AnalyticsSummaryGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getSummaryApiV1AnalyticsSummaryGetQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof summaryApiV1AnalyticsSummaryGet>>> = ({ signal }) => summaryApiV1AnalyticsSummaryGet({ signal, ...requestOptions });
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof summaryApiV1AnalyticsSummaryGet>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type SummaryApiV1AnalyticsSummaryGetQueryResult = NonNullable<Awaited<ReturnType<typeof summaryApiV1AnalyticsSummaryGet>>>
+export type SummaryApiV1AnalyticsSummaryGetQueryError = unknown
+
+
+export function useSummaryApiV1AnalyticsSummaryGet<TData = Awaited<ReturnType<typeof summaryApiV1AnalyticsSummaryGet>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof summaryApiV1AnalyticsSummaryGet>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof summaryApiV1AnalyticsSummaryGet>>,
+          TError,
+          Awaited<ReturnType<typeof summaryApiV1AnalyticsSummaryGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSummaryApiV1AnalyticsSummaryGet<TData = Awaited<ReturnType<typeof summaryApiV1AnalyticsSummaryGet>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof summaryApiV1AnalyticsSummaryGet>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof summaryApiV1AnalyticsSummaryGet>>,
+          TError,
+          Awaited<ReturnType<typeof summaryApiV1AnalyticsSummaryGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSummaryApiV1AnalyticsSummaryGet<TData = Awaited<ReturnType<typeof summaryApiV1AnalyticsSummaryGet>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof summaryApiV1AnalyticsSummaryGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Summary
+ */
+
+export function useSummaryApiV1AnalyticsSummaryGet<TData = Awaited<ReturnType<typeof summaryApiV1AnalyticsSummaryGet>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof summaryApiV1AnalyticsSummaryGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getSummaryApiV1AnalyticsSummaryGetQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
+ * @summary Trend
+ */
+export type trendApiV1AnalyticsTrendGetResponse200 = {
+  data: TrendOut
+  status: 200
+}
+
+export type trendApiV1AnalyticsTrendGetResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type trendApiV1AnalyticsTrendGetResponseSuccess = (trendApiV1AnalyticsTrendGetResponse200) & {
+  headers: Headers;
+};
+export type trendApiV1AnalyticsTrendGetResponseError = (trendApiV1AnalyticsTrendGetResponse422) & {
+  headers: Headers;
+};
+
+export type trendApiV1AnalyticsTrendGetResponse = (trendApiV1AnalyticsTrendGetResponseSuccess | trendApiV1AnalyticsTrendGetResponseError)
+
+export const getTrendApiV1AnalyticsTrendGetUrl = (params: TrendApiV1AnalyticsTrendGetParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/analytics/trend?${stringifiedParams}` : `/api/v1/analytics/trend`
+}
+
+export const trendApiV1AnalyticsTrendGet = async (params: TrendApiV1AnalyticsTrendGetParams, options?: RequestInit): Promise<trendApiV1AnalyticsTrendGetResponse> => {
+  
+  return orvalRequest<trendApiV1AnalyticsTrendGetResponse>(getTrendApiV1AnalyticsTrendGetUrl(params),
+  {      
+    ...options,
+    method: 'GET'
+    
+    
+  }
+);}
+
+
+
+
+
+export const getTrendApiV1AnalyticsTrendGetQueryKey = (params?: TrendApiV1AnalyticsTrendGetParams,) => {
+    return [
+    `/api/v1/analytics/trend`, ...(params ? [params]: [])
+    ] as const;
+    }
+
+    
+export const getTrendApiV1AnalyticsTrendGetQueryOptions = <TData = Awaited<ReturnType<typeof trendApiV1AnalyticsTrendGet>>, TError = HTTPValidationError>(params: TrendApiV1AnalyticsTrendGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof trendApiV1AnalyticsTrendGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getTrendApiV1AnalyticsTrendGetQueryKey(params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof trendApiV1AnalyticsTrendGet>>> = ({ signal }) => trendApiV1AnalyticsTrendGet(params, { signal, ...requestOptions });
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof trendApiV1AnalyticsTrendGet>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type TrendApiV1AnalyticsTrendGetQueryResult = NonNullable<Awaited<ReturnType<typeof trendApiV1AnalyticsTrendGet>>>
+export type TrendApiV1AnalyticsTrendGetQueryError = HTTPValidationError
+
+
+export function useTrendApiV1AnalyticsTrendGet<TData = Awaited<ReturnType<typeof trendApiV1AnalyticsTrendGet>>, TError = HTTPValidationError>(
+ params: TrendApiV1AnalyticsTrendGetParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof trendApiV1AnalyticsTrendGet>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof trendApiV1AnalyticsTrendGet>>,
+          TError,
+          Awaited<ReturnType<typeof trendApiV1AnalyticsTrendGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useTrendApiV1AnalyticsTrendGet<TData = Awaited<ReturnType<typeof trendApiV1AnalyticsTrendGet>>, TError = HTTPValidationError>(
+ params: TrendApiV1AnalyticsTrendGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof trendApiV1AnalyticsTrendGet>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof trendApiV1AnalyticsTrendGet>>,
+          TError,
+          Awaited<ReturnType<typeof trendApiV1AnalyticsTrendGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useTrendApiV1AnalyticsTrendGet<TData = Awaited<ReturnType<typeof trendApiV1AnalyticsTrendGet>>, TError = HTTPValidationError>(
+ params: TrendApiV1AnalyticsTrendGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof trendApiV1AnalyticsTrendGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Trend
+ */
+
+export function useTrendApiV1AnalyticsTrendGet<TData = Awaited<ReturnType<typeof trendApiV1AnalyticsTrendGet>>, TError = HTTPValidationError>(
+ params: TrendApiV1AnalyticsTrendGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof trendApiV1AnalyticsTrendGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getTrendApiV1AnalyticsTrendGetQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
+ * @summary Categories
+ */
+export type categoriesApiV1AnalyticsCategoriesGetResponse200 = {
+  data: CategoryOut
+  status: 200
+}
+
+export type categoriesApiV1AnalyticsCategoriesGetResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type categoriesApiV1AnalyticsCategoriesGetResponseSuccess = (categoriesApiV1AnalyticsCategoriesGetResponse200) & {
+  headers: Headers;
+};
+export type categoriesApiV1AnalyticsCategoriesGetResponseError = (categoriesApiV1AnalyticsCategoriesGetResponse422) & {
+  headers: Headers;
+};
+
+export type categoriesApiV1AnalyticsCategoriesGetResponse = (categoriesApiV1AnalyticsCategoriesGetResponseSuccess | categoriesApiV1AnalyticsCategoriesGetResponseError)
+
+export const getCategoriesApiV1AnalyticsCategoriesGetUrl = (params: CategoriesApiV1AnalyticsCategoriesGetParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/analytics/categories?${stringifiedParams}` : `/api/v1/analytics/categories`
+}
+
+export const categoriesApiV1AnalyticsCategoriesGet = async (params: CategoriesApiV1AnalyticsCategoriesGetParams, options?: RequestInit): Promise<categoriesApiV1AnalyticsCategoriesGetResponse> => {
+  
+  return orvalRequest<categoriesApiV1AnalyticsCategoriesGetResponse>(getCategoriesApiV1AnalyticsCategoriesGetUrl(params),
+  {      
+    ...options,
+    method: 'GET'
+    
+    
+  }
+);}
+
+
+
+
+
+export const getCategoriesApiV1AnalyticsCategoriesGetQueryKey = (params?: CategoriesApiV1AnalyticsCategoriesGetParams,) => {
+    return [
+    `/api/v1/analytics/categories`, ...(params ? [params]: [])
+    ] as const;
+    }
+
+    
+export const getCategoriesApiV1AnalyticsCategoriesGetQueryOptions = <TData = Awaited<ReturnType<typeof categoriesApiV1AnalyticsCategoriesGet>>, TError = HTTPValidationError>(params: CategoriesApiV1AnalyticsCategoriesGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof categoriesApiV1AnalyticsCategoriesGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getCategoriesApiV1AnalyticsCategoriesGetQueryKey(params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof categoriesApiV1AnalyticsCategoriesGet>>> = ({ signal }) => categoriesApiV1AnalyticsCategoriesGet(params, { signal, ...requestOptions });
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof categoriesApiV1AnalyticsCategoriesGet>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type CategoriesApiV1AnalyticsCategoriesGetQueryResult = NonNullable<Awaited<ReturnType<typeof categoriesApiV1AnalyticsCategoriesGet>>>
+export type CategoriesApiV1AnalyticsCategoriesGetQueryError = HTTPValidationError
+
+
+export function useCategoriesApiV1AnalyticsCategoriesGet<TData = Awaited<ReturnType<typeof categoriesApiV1AnalyticsCategoriesGet>>, TError = HTTPValidationError>(
+ params: CategoriesApiV1AnalyticsCategoriesGetParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof categoriesApiV1AnalyticsCategoriesGet>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof categoriesApiV1AnalyticsCategoriesGet>>,
+          TError,
+          Awaited<ReturnType<typeof categoriesApiV1AnalyticsCategoriesGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useCategoriesApiV1AnalyticsCategoriesGet<TData = Awaited<ReturnType<typeof categoriesApiV1AnalyticsCategoriesGet>>, TError = HTTPValidationError>(
+ params: CategoriesApiV1AnalyticsCategoriesGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof categoriesApiV1AnalyticsCategoriesGet>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof categoriesApiV1AnalyticsCategoriesGet>>,
+          TError,
+          Awaited<ReturnType<typeof categoriesApiV1AnalyticsCategoriesGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useCategoriesApiV1AnalyticsCategoriesGet<TData = Awaited<ReturnType<typeof categoriesApiV1AnalyticsCategoriesGet>>, TError = HTTPValidationError>(
+ params: CategoriesApiV1AnalyticsCategoriesGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof categoriesApiV1AnalyticsCategoriesGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Categories
+ */
+
+export function useCategoriesApiV1AnalyticsCategoriesGet<TData = Awaited<ReturnType<typeof categoriesApiV1AnalyticsCategoriesGet>>, TError = HTTPValidationError>(
+ params: CategoriesApiV1AnalyticsCategoriesGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof categoriesApiV1AnalyticsCategoriesGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getCategoriesApiV1AnalyticsCategoriesGetQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
+ * @summary Time
+ */
+export type timeApiV1AnalyticsTimeGetResponse200 = {
+  data: TimeOut
+  status: 200
+}
+
+export type timeApiV1AnalyticsTimeGetResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type timeApiV1AnalyticsTimeGetResponseSuccess = (timeApiV1AnalyticsTimeGetResponse200) & {
+  headers: Headers;
+};
+export type timeApiV1AnalyticsTimeGetResponseError = (timeApiV1AnalyticsTimeGetResponse422) & {
+  headers: Headers;
+};
+
+export type timeApiV1AnalyticsTimeGetResponse = (timeApiV1AnalyticsTimeGetResponseSuccess | timeApiV1AnalyticsTimeGetResponseError)
+
+export const getTimeApiV1AnalyticsTimeGetUrl = (params: TimeApiV1AnalyticsTimeGetParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/analytics/time?${stringifiedParams}` : `/api/v1/analytics/time`
+}
+
+export const timeApiV1AnalyticsTimeGet = async (params: TimeApiV1AnalyticsTimeGetParams, options?: RequestInit): Promise<timeApiV1AnalyticsTimeGetResponse> => {
+  
+  return orvalRequest<timeApiV1AnalyticsTimeGetResponse>(getTimeApiV1AnalyticsTimeGetUrl(params),
+  {      
+    ...options,
+    method: 'GET'
+    
+    
+  }
+);}
+
+
+
+
+
+export const getTimeApiV1AnalyticsTimeGetQueryKey = (params?: TimeApiV1AnalyticsTimeGetParams,) => {
+    return [
+    `/api/v1/analytics/time`, ...(params ? [params]: [])
+    ] as const;
+    }
+
+    
+export const getTimeApiV1AnalyticsTimeGetQueryOptions = <TData = Awaited<ReturnType<typeof timeApiV1AnalyticsTimeGet>>, TError = HTTPValidationError>(params: TimeApiV1AnalyticsTimeGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeApiV1AnalyticsTimeGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getTimeApiV1AnalyticsTimeGetQueryKey(params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof timeApiV1AnalyticsTimeGet>>> = ({ signal }) => timeApiV1AnalyticsTimeGet(params, { signal, ...requestOptions });
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof timeApiV1AnalyticsTimeGet>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type TimeApiV1AnalyticsTimeGetQueryResult = NonNullable<Awaited<ReturnType<typeof timeApiV1AnalyticsTimeGet>>>
+export type TimeApiV1AnalyticsTimeGetQueryError = HTTPValidationError
+
+
+export function useTimeApiV1AnalyticsTimeGet<TData = Awaited<ReturnType<typeof timeApiV1AnalyticsTimeGet>>, TError = HTTPValidationError>(
+ params: TimeApiV1AnalyticsTimeGetParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeApiV1AnalyticsTimeGet>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof timeApiV1AnalyticsTimeGet>>,
+          TError,
+          Awaited<ReturnType<typeof timeApiV1AnalyticsTimeGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useTimeApiV1AnalyticsTimeGet<TData = Awaited<ReturnType<typeof timeApiV1AnalyticsTimeGet>>, TError = HTTPValidationError>(
+ params: TimeApiV1AnalyticsTimeGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeApiV1AnalyticsTimeGet>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof timeApiV1AnalyticsTimeGet>>,
+          TError,
+          Awaited<ReturnType<typeof timeApiV1AnalyticsTimeGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useTimeApiV1AnalyticsTimeGet<TData = Awaited<ReturnType<typeof timeApiV1AnalyticsTimeGet>>, TError = HTTPValidationError>(
+ params: TimeApiV1AnalyticsTimeGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeApiV1AnalyticsTimeGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Time
+ */
+
+export function useTimeApiV1AnalyticsTimeGet<TData = Awaited<ReturnType<typeof timeApiV1AnalyticsTimeGet>>, TError = HTTPValidationError>(
+ params: TimeApiV1AnalyticsTimeGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeApiV1AnalyticsTimeGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getTimeApiV1AnalyticsTimeGetQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
+ * @summary List Notifications
+ */
+export type listNotificationsApiV1NotificationsGetResponse200 = {
+  data: NotificationPage
+  status: 200
+}
+
+export type listNotificationsApiV1NotificationsGetResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type listNotificationsApiV1NotificationsGetResponseSuccess = (listNotificationsApiV1NotificationsGetResponse200) & {
+  headers: Headers;
+};
+export type listNotificationsApiV1NotificationsGetResponseError = (listNotificationsApiV1NotificationsGetResponse422) & {
+  headers: Headers;
+};
+
+export type listNotificationsApiV1NotificationsGetResponse = (listNotificationsApiV1NotificationsGetResponseSuccess | listNotificationsApiV1NotificationsGetResponseError)
+
+export const getListNotificationsApiV1NotificationsGetUrl = (params?: ListNotificationsApiV1NotificationsGetParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/notifications?${stringifiedParams}` : `/api/v1/notifications`
+}
+
+export const listNotificationsApiV1NotificationsGet = async (params?: ListNotificationsApiV1NotificationsGetParams, options?: RequestInit): Promise<listNotificationsApiV1NotificationsGetResponse> => {
+  
+  return orvalRequest<listNotificationsApiV1NotificationsGetResponse>(getListNotificationsApiV1NotificationsGetUrl(params),
+  {      
+    ...options,
+    method: 'GET'
+    
+    
+  }
+);}
+
+
+
+
+
+export const getListNotificationsApiV1NotificationsGetQueryKey = (params?: ListNotificationsApiV1NotificationsGetParams,) => {
+    return [
+    `/api/v1/notifications`, ...(params ? [params]: [])
+    ] as const;
+    }
+
+    
+export const getListNotificationsApiV1NotificationsGetQueryOptions = <TData = Awaited<ReturnType<typeof listNotificationsApiV1NotificationsGet>>, TError = HTTPValidationError>(params?: ListNotificationsApiV1NotificationsGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listNotificationsApiV1NotificationsGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListNotificationsApiV1NotificationsGetQueryKey(params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listNotificationsApiV1NotificationsGet>>> = ({ signal }) => listNotificationsApiV1NotificationsGet(params, { signal, ...requestOptions });
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listNotificationsApiV1NotificationsGet>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListNotificationsApiV1NotificationsGetQueryResult = NonNullable<Awaited<ReturnType<typeof listNotificationsApiV1NotificationsGet>>>
+export type ListNotificationsApiV1NotificationsGetQueryError = HTTPValidationError
+
+
+export function useListNotificationsApiV1NotificationsGet<TData = Awaited<ReturnType<typeof listNotificationsApiV1NotificationsGet>>, TError = HTTPValidationError>(
+ params: undefined |  ListNotificationsApiV1NotificationsGetParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listNotificationsApiV1NotificationsGet>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listNotificationsApiV1NotificationsGet>>,
+          TError,
+          Awaited<ReturnType<typeof listNotificationsApiV1NotificationsGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListNotificationsApiV1NotificationsGet<TData = Awaited<ReturnType<typeof listNotificationsApiV1NotificationsGet>>, TError = HTTPValidationError>(
+ params?: ListNotificationsApiV1NotificationsGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listNotificationsApiV1NotificationsGet>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listNotificationsApiV1NotificationsGet>>,
+          TError,
+          Awaited<ReturnType<typeof listNotificationsApiV1NotificationsGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListNotificationsApiV1NotificationsGet<TData = Awaited<ReturnType<typeof listNotificationsApiV1NotificationsGet>>, TError = HTTPValidationError>(
+ params?: ListNotificationsApiV1NotificationsGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listNotificationsApiV1NotificationsGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary List Notifications
+ */
+
+export function useListNotificationsApiV1NotificationsGet<TData = Awaited<ReturnType<typeof listNotificationsApiV1NotificationsGet>>, TError = HTTPValidationError>(
+ params?: ListNotificationsApiV1NotificationsGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listNotificationsApiV1NotificationsGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListNotificationsApiV1NotificationsGetQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
+ * @summary Mark Read
+ */
+export type markReadApiV1NotificationsNotificationIdReadPatchResponse200 = {
+  data: NotificationOut
+  status: 200
+}
+
+export type markReadApiV1NotificationsNotificationIdReadPatchResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type markReadApiV1NotificationsNotificationIdReadPatchResponseSuccess = (markReadApiV1NotificationsNotificationIdReadPatchResponse200) & {
+  headers: Headers;
+};
+export type markReadApiV1NotificationsNotificationIdReadPatchResponseError = (markReadApiV1NotificationsNotificationIdReadPatchResponse422) & {
+  headers: Headers;
+};
+
+export type markReadApiV1NotificationsNotificationIdReadPatchResponse = (markReadApiV1NotificationsNotificationIdReadPatchResponseSuccess | markReadApiV1NotificationsNotificationIdReadPatchResponseError)
+
+export const getMarkReadApiV1NotificationsNotificationIdReadPatchUrl = (notificationId: string,) => {
+
+
+  
+
+  return `/api/v1/notifications/${notificationId}/read`
+}
+
+export const markReadApiV1NotificationsNotificationIdReadPatch = async (notificationId: string, options?: RequestInit): Promise<markReadApiV1NotificationsNotificationIdReadPatchResponse> => {
+  
+  return orvalRequest<markReadApiV1NotificationsNotificationIdReadPatchResponse>(getMarkReadApiV1NotificationsNotificationIdReadPatchUrl(notificationId),
+  {      
+    ...options,
+    method: 'PATCH'
+    
+    
+  }
+);}
+
+
+
+
+export const getMarkReadApiV1NotificationsNotificationIdReadPatchMutationOptions = <TError = HTTPValidationError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof markReadApiV1NotificationsNotificationIdReadPatch>>, TError,{notificationId: string}, TContext>, request?: SecondParameter<typeof orvalRequest>}
+): UseMutationOptions<Awaited<ReturnType<typeof markReadApiV1NotificationsNotificationIdReadPatch>>, TError,{notificationId: string}, TContext> => {
+
+const mutationKey = ['markReadApiV1NotificationsNotificationIdReadPatch'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof markReadApiV1NotificationsNotificationIdReadPatch>>, {notificationId: string}> = (props) => {
+          const {notificationId} = props ?? {};
+
+          return  markReadApiV1NotificationsNotificationIdReadPatch(notificationId,requestOptions)
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type MarkReadApiV1NotificationsNotificationIdReadPatchMutationResult = NonNullable<Awaited<ReturnType<typeof markReadApiV1NotificationsNotificationIdReadPatch>>>
+    
+    export type MarkReadApiV1NotificationsNotificationIdReadPatchMutationError = HTTPValidationError
+
+    /**
+ * @summary Mark Read
+ */
+export const useMarkReadApiV1NotificationsNotificationIdReadPatch = <TError = HTTPValidationError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof markReadApiV1NotificationsNotificationIdReadPatch>>, TError,{notificationId: string}, TContext>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof markReadApiV1NotificationsNotificationIdReadPatch>>,
+        TError,
+        {notificationId: string},
+        TContext
+      > => {
+
+      const mutationOptions = getMarkReadApiV1NotificationsNotificationIdReadPatchMutationOptions(options);
+
+      return useMutation(mutationOptions, queryClient);
+    }
+    
+/**
+ * @summary Mark All Read
+ */
+export type markAllReadApiV1NotificationsReadAllPostResponse200 = {
+  data: MarkAllReadApiV1NotificationsReadAllPost200
+  status: 200
+}
+    
+export type markAllReadApiV1NotificationsReadAllPostResponseSuccess = (markAllReadApiV1NotificationsReadAllPostResponse200) & {
+  headers: Headers;
+};
+;
+
+export type markAllReadApiV1NotificationsReadAllPostResponse = (markAllReadApiV1NotificationsReadAllPostResponseSuccess)
+
+export const getMarkAllReadApiV1NotificationsReadAllPostUrl = () => {
+
+
+  
+
+  return `/api/v1/notifications/read-all`
+}
+
+export const markAllReadApiV1NotificationsReadAllPost = async ( options?: RequestInit): Promise<markAllReadApiV1NotificationsReadAllPostResponse> => {
+  
+  return orvalRequest<markAllReadApiV1NotificationsReadAllPostResponse>(getMarkAllReadApiV1NotificationsReadAllPostUrl(),
+  {      
+    ...options,
+    method: 'POST'
+    
+    
+  }
+);}
+
+
+
+
+export const getMarkAllReadApiV1NotificationsReadAllPostMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof markAllReadApiV1NotificationsReadAllPost>>, TError,void, TContext>, request?: SecondParameter<typeof orvalRequest>}
+): UseMutationOptions<Awaited<ReturnType<typeof markAllReadApiV1NotificationsReadAllPost>>, TError,void, TContext> => {
+
+const mutationKey = ['markAllReadApiV1NotificationsReadAllPost'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof markAllReadApiV1NotificationsReadAllPost>>, void> = () => {
+          
+
+          return  markAllReadApiV1NotificationsReadAllPost(requestOptions)
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type MarkAllReadApiV1NotificationsReadAllPostMutationResult = NonNullable<Awaited<ReturnType<typeof markAllReadApiV1NotificationsReadAllPost>>>
+    
+    export type MarkAllReadApiV1NotificationsReadAllPostMutationError = unknown
+
+    /**
+ * @summary Mark All Read
+ */
+export const useMarkAllReadApiV1NotificationsReadAllPost = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof markAllReadApiV1NotificationsReadAllPost>>, TError,void, TContext>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof markAllReadApiV1NotificationsReadAllPost>>,
+        TError,
+        void,
+        TContext
+      > => {
+
+      const mutationOptions = getMarkAllReadApiV1NotificationsReadAllPostMutationOptions(options);
+
+      return useMutation(mutationOptions, queryClient);
+    }
+    
+/**
+ * @summary Get Preferences
+ */
+export type getPreferencesApiV1NotificationsPreferencesGetResponse200 = {
+  data: NotificationPreferences
+  status: 200
+}
+    
+export type getPreferencesApiV1NotificationsPreferencesGetResponseSuccess = (getPreferencesApiV1NotificationsPreferencesGetResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getPreferencesApiV1NotificationsPreferencesGetResponse = (getPreferencesApiV1NotificationsPreferencesGetResponseSuccess)
+
+export const getGetPreferencesApiV1NotificationsPreferencesGetUrl = () => {
+
+
+  
+
+  return `/api/v1/notifications/preferences`
+}
+
+export const getPreferencesApiV1NotificationsPreferencesGet = async ( options?: RequestInit): Promise<getPreferencesApiV1NotificationsPreferencesGetResponse> => {
+  
+  return orvalRequest<getPreferencesApiV1NotificationsPreferencesGetResponse>(getGetPreferencesApiV1NotificationsPreferencesGetUrl(),
+  {      
+    ...options,
+    method: 'GET'
+    
+    
+  }
+);}
+
+
+
+
+
+export const getGetPreferencesApiV1NotificationsPreferencesGetQueryKey = () => {
+    return [
+    `/api/v1/notifications/preferences`
+    ] as const;
+    }
+
+    
+export const getGetPreferencesApiV1NotificationsPreferencesGetQueryOptions = <TData = Awaited<ReturnType<typeof getPreferencesApiV1NotificationsPreferencesGet>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPreferencesApiV1NotificationsPreferencesGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPreferencesApiV1NotificationsPreferencesGetQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPreferencesApiV1NotificationsPreferencesGet>>> = ({ signal }) => getPreferencesApiV1NotificationsPreferencesGet({ signal, ...requestOptions });
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPreferencesApiV1NotificationsPreferencesGet>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPreferencesApiV1NotificationsPreferencesGetQueryResult = NonNullable<Awaited<ReturnType<typeof getPreferencesApiV1NotificationsPreferencesGet>>>
+export type GetPreferencesApiV1NotificationsPreferencesGetQueryError = unknown
+
+
+export function useGetPreferencesApiV1NotificationsPreferencesGet<TData = Awaited<ReturnType<typeof getPreferencesApiV1NotificationsPreferencesGet>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPreferencesApiV1NotificationsPreferencesGet>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPreferencesApiV1NotificationsPreferencesGet>>,
+          TError,
+          Awaited<ReturnType<typeof getPreferencesApiV1NotificationsPreferencesGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetPreferencesApiV1NotificationsPreferencesGet<TData = Awaited<ReturnType<typeof getPreferencesApiV1NotificationsPreferencesGet>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPreferencesApiV1NotificationsPreferencesGet>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPreferencesApiV1NotificationsPreferencesGet>>,
+          TError,
+          Awaited<ReturnType<typeof getPreferencesApiV1NotificationsPreferencesGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetPreferencesApiV1NotificationsPreferencesGet<TData = Awaited<ReturnType<typeof getPreferencesApiV1NotificationsPreferencesGet>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPreferencesApiV1NotificationsPreferencesGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Get Preferences
+ */
+
+export function useGetPreferencesApiV1NotificationsPreferencesGet<TData = Awaited<ReturnType<typeof getPreferencesApiV1NotificationsPreferencesGet>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPreferencesApiV1NotificationsPreferencesGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPreferencesApiV1NotificationsPreferencesGetQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
+ * @summary Update Preferences
+ */
+export type updatePreferencesApiV1NotificationsPreferencesPatchResponse200 = {
+  data: NotificationPreferences
+  status: 200
+}
+
+export type updatePreferencesApiV1NotificationsPreferencesPatchResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type updatePreferencesApiV1NotificationsPreferencesPatchResponseSuccess = (updatePreferencesApiV1NotificationsPreferencesPatchResponse200) & {
+  headers: Headers;
+};
+export type updatePreferencesApiV1NotificationsPreferencesPatchResponseError = (updatePreferencesApiV1NotificationsPreferencesPatchResponse422) & {
+  headers: Headers;
+};
+
+export type updatePreferencesApiV1NotificationsPreferencesPatchResponse = (updatePreferencesApiV1NotificationsPreferencesPatchResponseSuccess | updatePreferencesApiV1NotificationsPreferencesPatchResponseError)
+
+export const getUpdatePreferencesApiV1NotificationsPreferencesPatchUrl = () => {
+
+
+  
+
+  return `/api/v1/notifications/preferences`
+}
+
+export const updatePreferencesApiV1NotificationsPreferencesPatch = async (notificationPreferencesUpdate: NotificationPreferencesUpdate, options?: RequestInit): Promise<updatePreferencesApiV1NotificationsPreferencesPatchResponse> => {
+  
+  return orvalRequest<updatePreferencesApiV1NotificationsPreferencesPatchResponse>(getUpdatePreferencesApiV1NotificationsPreferencesPatchUrl(),
+  {      
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      notificationPreferencesUpdate,)
+  }
+);}
+
+
+
+
+export const getUpdatePreferencesApiV1NotificationsPreferencesPatchMutationOptions = <TError = HTTPValidationError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updatePreferencesApiV1NotificationsPreferencesPatch>>, TError,{data: NotificationPreferencesUpdate}, TContext>, request?: SecondParameter<typeof orvalRequest>}
+): UseMutationOptions<Awaited<ReturnType<typeof updatePreferencesApiV1NotificationsPreferencesPatch>>, TError,{data: NotificationPreferencesUpdate}, TContext> => {
+
+const mutationKey = ['updatePreferencesApiV1NotificationsPreferencesPatch'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updatePreferencesApiV1NotificationsPreferencesPatch>>, {data: NotificationPreferencesUpdate}> = (props) => {
+          const {data} = props ?? {};
+
+          return  updatePreferencesApiV1NotificationsPreferencesPatch(data,requestOptions)
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdatePreferencesApiV1NotificationsPreferencesPatchMutationResult = NonNullable<Awaited<ReturnType<typeof updatePreferencesApiV1NotificationsPreferencesPatch>>>
+    export type UpdatePreferencesApiV1NotificationsPreferencesPatchMutationBody = NotificationPreferencesUpdate
+    export type UpdatePreferencesApiV1NotificationsPreferencesPatchMutationError = HTTPValidationError
+
+    /**
+ * @summary Update Preferences
+ */
+export const useUpdatePreferencesApiV1NotificationsPreferencesPatch = <TError = HTTPValidationError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updatePreferencesApiV1NotificationsPreferencesPatch>>, TError,{data: NotificationPreferencesUpdate}, TContext>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updatePreferencesApiV1NotificationsPreferencesPatch>>,
+        TError,
+        {data: NotificationPreferencesUpdate},
+        TContext
+      > => {
+
+      const mutationOptions = getUpdatePreferencesApiV1NotificationsPreferencesPatchMutationOptions(options);
+
+      return useMutation(mutationOptions, queryClient);
+    }
+    
+/**
+ * @summary Export Tasks
+ */
+export type exportTasksApiV1ReportsTasksGetResponse200 = {
+  data: unknown
+  status: 200
+}
+
+export type exportTasksApiV1ReportsTasksGetResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type exportTasksApiV1ReportsTasksGetResponseSuccess = (exportTasksApiV1ReportsTasksGetResponse200) & {
+  headers: Headers;
+};
+export type exportTasksApiV1ReportsTasksGetResponseError = (exportTasksApiV1ReportsTasksGetResponse422) & {
+  headers: Headers;
+};
+
+export type exportTasksApiV1ReportsTasksGetResponse = (exportTasksApiV1ReportsTasksGetResponseSuccess | exportTasksApiV1ReportsTasksGetResponseError)
+
+export const getExportTasksApiV1ReportsTasksGetUrl = (params: ExportTasksApiV1ReportsTasksGetParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/reports/tasks?${stringifiedParams}` : `/api/v1/reports/tasks`
+}
+
+export const exportTasksApiV1ReportsTasksGet = async (params: ExportTasksApiV1ReportsTasksGetParams, options?: RequestInit): Promise<exportTasksApiV1ReportsTasksGetResponse> => {
+  
+  return orvalRequest<exportTasksApiV1ReportsTasksGetResponse>(getExportTasksApiV1ReportsTasksGetUrl(params),
+  {      
+    ...options,
+    method: 'GET'
+    
+    
+  }
+);}
+
+
+
+
+
+export const getExportTasksApiV1ReportsTasksGetQueryKey = (params?: ExportTasksApiV1ReportsTasksGetParams,) => {
+    return [
+    `/api/v1/reports/tasks`, ...(params ? [params]: [])
+    ] as const;
+    }
+
+    
+export const getExportTasksApiV1ReportsTasksGetQueryOptions = <TData = Awaited<ReturnType<typeof exportTasksApiV1ReportsTasksGet>>, TError = HTTPValidationError>(params: ExportTasksApiV1ReportsTasksGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportTasksApiV1ReportsTasksGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getExportTasksApiV1ReportsTasksGetQueryKey(params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof exportTasksApiV1ReportsTasksGet>>> = ({ signal }) => exportTasksApiV1ReportsTasksGet(params, { signal, ...requestOptions });
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof exportTasksApiV1ReportsTasksGet>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ExportTasksApiV1ReportsTasksGetQueryResult = NonNullable<Awaited<ReturnType<typeof exportTasksApiV1ReportsTasksGet>>>
+export type ExportTasksApiV1ReportsTasksGetQueryError = HTTPValidationError
+
+
+export function useExportTasksApiV1ReportsTasksGet<TData = Awaited<ReturnType<typeof exportTasksApiV1ReportsTasksGet>>, TError = HTTPValidationError>(
+ params: ExportTasksApiV1ReportsTasksGetParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportTasksApiV1ReportsTasksGet>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof exportTasksApiV1ReportsTasksGet>>,
+          TError,
+          Awaited<ReturnType<typeof exportTasksApiV1ReportsTasksGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useExportTasksApiV1ReportsTasksGet<TData = Awaited<ReturnType<typeof exportTasksApiV1ReportsTasksGet>>, TError = HTTPValidationError>(
+ params: ExportTasksApiV1ReportsTasksGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportTasksApiV1ReportsTasksGet>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof exportTasksApiV1ReportsTasksGet>>,
+          TError,
+          Awaited<ReturnType<typeof exportTasksApiV1ReportsTasksGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useExportTasksApiV1ReportsTasksGet<TData = Awaited<ReturnType<typeof exportTasksApiV1ReportsTasksGet>>, TError = HTTPValidationError>(
+ params: ExportTasksApiV1ReportsTasksGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportTasksApiV1ReportsTasksGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Export Tasks
+ */
+
+export function useExportTasksApiV1ReportsTasksGet<TData = Awaited<ReturnType<typeof exportTasksApiV1ReportsTasksGet>>, TError = HTTPValidationError>(
+ params: ExportTasksApiV1ReportsTasksGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportTasksApiV1ReportsTasksGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getExportTasksApiV1ReportsTasksGetQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
+ * @summary Export Sessions
+ */
+export type exportSessionsApiV1ReportsSessionsGetResponse200 = {
+  data: unknown
+  status: 200
+}
+
+export type exportSessionsApiV1ReportsSessionsGetResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type exportSessionsApiV1ReportsSessionsGetResponseSuccess = (exportSessionsApiV1ReportsSessionsGetResponse200) & {
+  headers: Headers;
+};
+export type exportSessionsApiV1ReportsSessionsGetResponseError = (exportSessionsApiV1ReportsSessionsGetResponse422) & {
+  headers: Headers;
+};
+
+export type exportSessionsApiV1ReportsSessionsGetResponse = (exportSessionsApiV1ReportsSessionsGetResponseSuccess | exportSessionsApiV1ReportsSessionsGetResponseError)
+
+export const getExportSessionsApiV1ReportsSessionsGetUrl = (params: ExportSessionsApiV1ReportsSessionsGetParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/reports/sessions?${stringifiedParams}` : `/api/v1/reports/sessions`
+}
+
+export const exportSessionsApiV1ReportsSessionsGet = async (params: ExportSessionsApiV1ReportsSessionsGetParams, options?: RequestInit): Promise<exportSessionsApiV1ReportsSessionsGetResponse> => {
+  
+  return orvalRequest<exportSessionsApiV1ReportsSessionsGetResponse>(getExportSessionsApiV1ReportsSessionsGetUrl(params),
+  {      
+    ...options,
+    method: 'GET'
+    
+    
+  }
+);}
+
+
+
+
+
+export const getExportSessionsApiV1ReportsSessionsGetQueryKey = (params?: ExportSessionsApiV1ReportsSessionsGetParams,) => {
+    return [
+    `/api/v1/reports/sessions`, ...(params ? [params]: [])
+    ] as const;
+    }
+
+    
+export const getExportSessionsApiV1ReportsSessionsGetQueryOptions = <TData = Awaited<ReturnType<typeof exportSessionsApiV1ReportsSessionsGet>>, TError = HTTPValidationError>(params: ExportSessionsApiV1ReportsSessionsGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportSessionsApiV1ReportsSessionsGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getExportSessionsApiV1ReportsSessionsGetQueryKey(params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof exportSessionsApiV1ReportsSessionsGet>>> = ({ signal }) => exportSessionsApiV1ReportsSessionsGet(params, { signal, ...requestOptions });
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof exportSessionsApiV1ReportsSessionsGet>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ExportSessionsApiV1ReportsSessionsGetQueryResult = NonNullable<Awaited<ReturnType<typeof exportSessionsApiV1ReportsSessionsGet>>>
+export type ExportSessionsApiV1ReportsSessionsGetQueryError = HTTPValidationError
+
+
+export function useExportSessionsApiV1ReportsSessionsGet<TData = Awaited<ReturnType<typeof exportSessionsApiV1ReportsSessionsGet>>, TError = HTTPValidationError>(
+ params: ExportSessionsApiV1ReportsSessionsGetParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportSessionsApiV1ReportsSessionsGet>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof exportSessionsApiV1ReportsSessionsGet>>,
+          TError,
+          Awaited<ReturnType<typeof exportSessionsApiV1ReportsSessionsGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useExportSessionsApiV1ReportsSessionsGet<TData = Awaited<ReturnType<typeof exportSessionsApiV1ReportsSessionsGet>>, TError = HTTPValidationError>(
+ params: ExportSessionsApiV1ReportsSessionsGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportSessionsApiV1ReportsSessionsGet>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof exportSessionsApiV1ReportsSessionsGet>>,
+          TError,
+          Awaited<ReturnType<typeof exportSessionsApiV1ReportsSessionsGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useExportSessionsApiV1ReportsSessionsGet<TData = Awaited<ReturnType<typeof exportSessionsApiV1ReportsSessionsGet>>, TError = HTTPValidationError>(
+ params: ExportSessionsApiV1ReportsSessionsGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportSessionsApiV1ReportsSessionsGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Export Sessions
+ */
+
+export function useExportSessionsApiV1ReportsSessionsGet<TData = Awaited<ReturnType<typeof exportSessionsApiV1ReportsSessionsGet>>, TError = HTTPValidationError>(
+ params: ExportSessionsApiV1ReportsSessionsGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportSessionsApiV1ReportsSessionsGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getExportSessionsApiV1ReportsSessionsGetQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
+ * @summary History
+ */
+export type historyApiV1ReportsHistoryGetResponse200 = {
+  data: PageReportOut
+  status: 200
+}
+
+export type historyApiV1ReportsHistoryGetResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type historyApiV1ReportsHistoryGetResponseSuccess = (historyApiV1ReportsHistoryGetResponse200) & {
+  headers: Headers;
+};
+export type historyApiV1ReportsHistoryGetResponseError = (historyApiV1ReportsHistoryGetResponse422) & {
+  headers: Headers;
+};
+
+export type historyApiV1ReportsHistoryGetResponse = (historyApiV1ReportsHistoryGetResponseSuccess | historyApiV1ReportsHistoryGetResponseError)
+
+export const getHistoryApiV1ReportsHistoryGetUrl = (params?: HistoryApiV1ReportsHistoryGetParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/reports/history?${stringifiedParams}` : `/api/v1/reports/history`
+}
+
+export const historyApiV1ReportsHistoryGet = async (params?: HistoryApiV1ReportsHistoryGetParams, options?: RequestInit): Promise<historyApiV1ReportsHistoryGetResponse> => {
+  
+  return orvalRequest<historyApiV1ReportsHistoryGetResponse>(getHistoryApiV1ReportsHistoryGetUrl(params),
+  {      
+    ...options,
+    method: 'GET'
+    
+    
+  }
+);}
+
+
+
+
+
+export const getHistoryApiV1ReportsHistoryGetQueryKey = (params?: HistoryApiV1ReportsHistoryGetParams,) => {
+    return [
+    `/api/v1/reports/history`, ...(params ? [params]: [])
+    ] as const;
+    }
+
+    
+export const getHistoryApiV1ReportsHistoryGetQueryOptions = <TData = Awaited<ReturnType<typeof historyApiV1ReportsHistoryGet>>, TError = HTTPValidationError>(params?: HistoryApiV1ReportsHistoryGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof historyApiV1ReportsHistoryGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getHistoryApiV1ReportsHistoryGetQueryKey(params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof historyApiV1ReportsHistoryGet>>> = ({ signal }) => historyApiV1ReportsHistoryGet(params, { signal, ...requestOptions });
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof historyApiV1ReportsHistoryGet>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type HistoryApiV1ReportsHistoryGetQueryResult = NonNullable<Awaited<ReturnType<typeof historyApiV1ReportsHistoryGet>>>
+export type HistoryApiV1ReportsHistoryGetQueryError = HTTPValidationError
+
+
+export function useHistoryApiV1ReportsHistoryGet<TData = Awaited<ReturnType<typeof historyApiV1ReportsHistoryGet>>, TError = HTTPValidationError>(
+ params: undefined |  HistoryApiV1ReportsHistoryGetParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof historyApiV1ReportsHistoryGet>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof historyApiV1ReportsHistoryGet>>,
+          TError,
+          Awaited<ReturnType<typeof historyApiV1ReportsHistoryGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useHistoryApiV1ReportsHistoryGet<TData = Awaited<ReturnType<typeof historyApiV1ReportsHistoryGet>>, TError = HTTPValidationError>(
+ params?: HistoryApiV1ReportsHistoryGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof historyApiV1ReportsHistoryGet>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof historyApiV1ReportsHistoryGet>>,
+          TError,
+          Awaited<ReturnType<typeof historyApiV1ReportsHistoryGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useHistoryApiV1ReportsHistoryGet<TData = Awaited<ReturnType<typeof historyApiV1ReportsHistoryGet>>, TError = HTTPValidationError>(
+ params?: HistoryApiV1ReportsHistoryGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof historyApiV1ReportsHistoryGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary History
+ */
+
+export function useHistoryApiV1ReportsHistoryGet<TData = Awaited<ReturnType<typeof historyApiV1ReportsHistoryGet>>, TError = HTTPValidationError>(
+ params?: HistoryApiV1ReportsHistoryGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof historyApiV1ReportsHistoryGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getHistoryApiV1ReportsHistoryGetQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
+ * @summary Submit Contact
+ */
+export type submitContactApiV1ContactPostResponse201 = {
+  data: Message
+  status: 201
+}
+
+export type submitContactApiV1ContactPostResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type submitContactApiV1ContactPostResponseSuccess = (submitContactApiV1ContactPostResponse201) & {
+  headers: Headers;
+};
+export type submitContactApiV1ContactPostResponseError = (submitContactApiV1ContactPostResponse422) & {
+  headers: Headers;
+};
+
+export type submitContactApiV1ContactPostResponse = (submitContactApiV1ContactPostResponseSuccess | submitContactApiV1ContactPostResponseError)
+
+export const getSubmitContactApiV1ContactPostUrl = () => {
+
+
+  
+
+  return `/api/v1/contact`
+}
+
+export const submitContactApiV1ContactPost = async (contactCreate: ContactCreate, options?: RequestInit): Promise<submitContactApiV1ContactPostResponse> => {
+  
+  return orvalRequest<submitContactApiV1ContactPostResponse>(getSubmitContactApiV1ContactPostUrl(),
+  {      
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      contactCreate,)
+  }
+);}
+
+
+
+
+export const getSubmitContactApiV1ContactPostMutationOptions = <TError = HTTPValidationError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitContactApiV1ContactPost>>, TError,{data: ContactCreate}, TContext>, request?: SecondParameter<typeof orvalRequest>}
+): UseMutationOptions<Awaited<ReturnType<typeof submitContactApiV1ContactPost>>, TError,{data: ContactCreate}, TContext> => {
+
+const mutationKey = ['submitContactApiV1ContactPost'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof submitContactApiV1ContactPost>>, {data: ContactCreate}> = (props) => {
+          const {data} = props ?? {};
+
+          return  submitContactApiV1ContactPost(data,requestOptions)
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SubmitContactApiV1ContactPostMutationResult = NonNullable<Awaited<ReturnType<typeof submitContactApiV1ContactPost>>>
+    export type SubmitContactApiV1ContactPostMutationBody = ContactCreate
+    export type SubmitContactApiV1ContactPostMutationError = HTTPValidationError
+
+    /**
+ * @summary Submit Contact
+ */
+export const useSubmitContactApiV1ContactPost = <TError = HTTPValidationError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitContactApiV1ContactPost>>, TError,{data: ContactCreate}, TContext>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof submitContactApiV1ContactPost>>,
+        TError,
+        {data: ContactCreate},
+        TContext
+      > => {
+
+      const mutationOptions = getSubmitContactApiV1ContactPostMutationOptions(options);
+
+      return useMutation(mutationOptions, queryClient);
+    }
+    
+/**
+ * @summary List Messages
+ */
+export type listMessagesApiV1AdminContactMessagesGetResponse200 = {
+  data: ContactPage
+  status: 200
+}
+
+export type listMessagesApiV1AdminContactMessagesGetResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type listMessagesApiV1AdminContactMessagesGetResponseSuccess = (listMessagesApiV1AdminContactMessagesGetResponse200) & {
+  headers: Headers;
+};
+export type listMessagesApiV1AdminContactMessagesGetResponseError = (listMessagesApiV1AdminContactMessagesGetResponse422) & {
+  headers: Headers;
+};
+
+export type listMessagesApiV1AdminContactMessagesGetResponse = (listMessagesApiV1AdminContactMessagesGetResponseSuccess | listMessagesApiV1AdminContactMessagesGetResponseError)
+
+export const getListMessagesApiV1AdminContactMessagesGetUrl = (params?: ListMessagesApiV1AdminContactMessagesGetParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/admin/contact-messages?${stringifiedParams}` : `/api/v1/admin/contact-messages`
+}
+
+export const listMessagesApiV1AdminContactMessagesGet = async (params?: ListMessagesApiV1AdminContactMessagesGetParams, options?: RequestInit): Promise<listMessagesApiV1AdminContactMessagesGetResponse> => {
+  
+  return orvalRequest<listMessagesApiV1AdminContactMessagesGetResponse>(getListMessagesApiV1AdminContactMessagesGetUrl(params),
+  {      
+    ...options,
+    method: 'GET'
+    
+    
+  }
+);}
+
+
+
+
+
+export const getListMessagesApiV1AdminContactMessagesGetQueryKey = (params?: ListMessagesApiV1AdminContactMessagesGetParams,) => {
+    return [
+    `/api/v1/admin/contact-messages`, ...(params ? [params]: [])
+    ] as const;
+    }
+
+    
+export const getListMessagesApiV1AdminContactMessagesGetQueryOptions = <TData = Awaited<ReturnType<typeof listMessagesApiV1AdminContactMessagesGet>>, TError = HTTPValidationError>(params?: ListMessagesApiV1AdminContactMessagesGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMessagesApiV1AdminContactMessagesGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListMessagesApiV1AdminContactMessagesGetQueryKey(params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listMessagesApiV1AdminContactMessagesGet>>> = ({ signal }) => listMessagesApiV1AdminContactMessagesGet(params, { signal, ...requestOptions });
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listMessagesApiV1AdminContactMessagesGet>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListMessagesApiV1AdminContactMessagesGetQueryResult = NonNullable<Awaited<ReturnType<typeof listMessagesApiV1AdminContactMessagesGet>>>
+export type ListMessagesApiV1AdminContactMessagesGetQueryError = HTTPValidationError
+
+
+export function useListMessagesApiV1AdminContactMessagesGet<TData = Awaited<ReturnType<typeof listMessagesApiV1AdminContactMessagesGet>>, TError = HTTPValidationError>(
+ params: undefined |  ListMessagesApiV1AdminContactMessagesGetParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMessagesApiV1AdminContactMessagesGet>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listMessagesApiV1AdminContactMessagesGet>>,
+          TError,
+          Awaited<ReturnType<typeof listMessagesApiV1AdminContactMessagesGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListMessagesApiV1AdminContactMessagesGet<TData = Awaited<ReturnType<typeof listMessagesApiV1AdminContactMessagesGet>>, TError = HTTPValidationError>(
+ params?: ListMessagesApiV1AdminContactMessagesGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMessagesApiV1AdminContactMessagesGet>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listMessagesApiV1AdminContactMessagesGet>>,
+          TError,
+          Awaited<ReturnType<typeof listMessagesApiV1AdminContactMessagesGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListMessagesApiV1AdminContactMessagesGet<TData = Awaited<ReturnType<typeof listMessagesApiV1AdminContactMessagesGet>>, TError = HTTPValidationError>(
+ params?: ListMessagesApiV1AdminContactMessagesGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMessagesApiV1AdminContactMessagesGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary List Messages
+ */
+
+export function useListMessagesApiV1AdminContactMessagesGet<TData = Awaited<ReturnType<typeof listMessagesApiV1AdminContactMessagesGet>>, TError = HTTPValidationError>(
+ params?: ListMessagesApiV1AdminContactMessagesGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMessagesApiV1AdminContactMessagesGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListMessagesApiV1AdminContactMessagesGetQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
+ * @summary Read Message
+ */
+export type readMessageApiV1AdminContactMessagesMessageIdGetResponse200 = {
+  data: ContactOut
+  status: 200
+}
+
+export type readMessageApiV1AdminContactMessagesMessageIdGetResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type readMessageApiV1AdminContactMessagesMessageIdGetResponseSuccess = (readMessageApiV1AdminContactMessagesMessageIdGetResponse200) & {
+  headers: Headers;
+};
+export type readMessageApiV1AdminContactMessagesMessageIdGetResponseError = (readMessageApiV1AdminContactMessagesMessageIdGetResponse422) & {
+  headers: Headers;
+};
+
+export type readMessageApiV1AdminContactMessagesMessageIdGetResponse = (readMessageApiV1AdminContactMessagesMessageIdGetResponseSuccess | readMessageApiV1AdminContactMessagesMessageIdGetResponseError)
+
+export const getReadMessageApiV1AdminContactMessagesMessageIdGetUrl = (messageId: string,) => {
+
+
+  
+
+  return `/api/v1/admin/contact-messages/${messageId}`
+}
+
+export const readMessageApiV1AdminContactMessagesMessageIdGet = async (messageId: string, options?: RequestInit): Promise<readMessageApiV1AdminContactMessagesMessageIdGetResponse> => {
+  
+  return orvalRequest<readMessageApiV1AdminContactMessagesMessageIdGetResponse>(getReadMessageApiV1AdminContactMessagesMessageIdGetUrl(messageId),
+  {      
+    ...options,
+    method: 'GET'
+    
+    
+  }
+);}
+
+
+
+
+
+export const getReadMessageApiV1AdminContactMessagesMessageIdGetQueryKey = (messageId?: string,) => {
+    return [
+    `/api/v1/admin/contact-messages/${messageId}`
+    ] as const;
+    }
+
+    
+export const getReadMessageApiV1AdminContactMessagesMessageIdGetQueryOptions = <TData = Awaited<ReturnType<typeof readMessageApiV1AdminContactMessagesMessageIdGet>>, TError = HTTPValidationError>(messageId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof readMessageApiV1AdminContactMessagesMessageIdGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getReadMessageApiV1AdminContactMessagesMessageIdGetQueryKey(messageId);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof readMessageApiV1AdminContactMessagesMessageIdGet>>> = ({ signal }) => readMessageApiV1AdminContactMessagesMessageIdGet(messageId, { signal, ...requestOptions });
+
+      
+
+      
+
+   return  { queryKey, queryFn, enabled: !!(messageId), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof readMessageApiV1AdminContactMessagesMessageIdGet>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ReadMessageApiV1AdminContactMessagesMessageIdGetQueryResult = NonNullable<Awaited<ReturnType<typeof readMessageApiV1AdminContactMessagesMessageIdGet>>>
+export type ReadMessageApiV1AdminContactMessagesMessageIdGetQueryError = HTTPValidationError
+
+
+export function useReadMessageApiV1AdminContactMessagesMessageIdGet<TData = Awaited<ReturnType<typeof readMessageApiV1AdminContactMessagesMessageIdGet>>, TError = HTTPValidationError>(
+ messageId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof readMessageApiV1AdminContactMessagesMessageIdGet>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof readMessageApiV1AdminContactMessagesMessageIdGet>>,
+          TError,
+          Awaited<ReturnType<typeof readMessageApiV1AdminContactMessagesMessageIdGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useReadMessageApiV1AdminContactMessagesMessageIdGet<TData = Awaited<ReturnType<typeof readMessageApiV1AdminContactMessagesMessageIdGet>>, TError = HTTPValidationError>(
+ messageId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof readMessageApiV1AdminContactMessagesMessageIdGet>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof readMessageApiV1AdminContactMessagesMessageIdGet>>,
+          TError,
+          Awaited<ReturnType<typeof readMessageApiV1AdminContactMessagesMessageIdGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useReadMessageApiV1AdminContactMessagesMessageIdGet<TData = Awaited<ReturnType<typeof readMessageApiV1AdminContactMessagesMessageIdGet>>, TError = HTTPValidationError>(
+ messageId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof readMessageApiV1AdminContactMessagesMessageIdGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Read Message
+ */
+
+export function useReadMessageApiV1AdminContactMessagesMessageIdGet<TData = Awaited<ReturnType<typeof readMessageApiV1AdminContactMessagesMessageIdGet>>, TError = HTTPValidationError>(
+ messageId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof readMessageApiV1AdminContactMessagesMessageIdGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getReadMessageApiV1AdminContactMessagesMessageIdGetQueryOptions(messageId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
+ * @summary Update Status
+ */
+export type updateStatusApiV1AdminContactMessagesMessageIdPatchResponse200 = {
+  data: ContactOut
+  status: 200
+}
+
+export type updateStatusApiV1AdminContactMessagesMessageIdPatchResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type updateStatusApiV1AdminContactMessagesMessageIdPatchResponseSuccess = (updateStatusApiV1AdminContactMessagesMessageIdPatchResponse200) & {
+  headers: Headers;
+};
+export type updateStatusApiV1AdminContactMessagesMessageIdPatchResponseError = (updateStatusApiV1AdminContactMessagesMessageIdPatchResponse422) & {
+  headers: Headers;
+};
+
+export type updateStatusApiV1AdminContactMessagesMessageIdPatchResponse = (updateStatusApiV1AdminContactMessagesMessageIdPatchResponseSuccess | updateStatusApiV1AdminContactMessagesMessageIdPatchResponseError)
+
+export const getUpdateStatusApiV1AdminContactMessagesMessageIdPatchUrl = (messageId: string,) => {
+
+
+  
+
+  return `/api/v1/admin/contact-messages/${messageId}`
+}
+
+export const updateStatusApiV1AdminContactMessagesMessageIdPatch = async (messageId: string,
+    contactStatusUpdate: ContactStatusUpdate, options?: RequestInit): Promise<updateStatusApiV1AdminContactMessagesMessageIdPatchResponse> => {
+  
+  return orvalRequest<updateStatusApiV1AdminContactMessagesMessageIdPatchResponse>(getUpdateStatusApiV1AdminContactMessagesMessageIdPatchUrl(messageId),
+  {      
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      contactStatusUpdate,)
+  }
+);}
+
+
+
+
+export const getUpdateStatusApiV1AdminContactMessagesMessageIdPatchMutationOptions = <TError = HTTPValidationError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateStatusApiV1AdminContactMessagesMessageIdPatch>>, TError,{messageId: string;data: ContactStatusUpdate}, TContext>, request?: SecondParameter<typeof orvalRequest>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateStatusApiV1AdminContactMessagesMessageIdPatch>>, TError,{messageId: string;data: ContactStatusUpdate}, TContext> => {
+
+const mutationKey = ['updateStatusApiV1AdminContactMessagesMessageIdPatch'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateStatusApiV1AdminContactMessagesMessageIdPatch>>, {messageId: string;data: ContactStatusUpdate}> = (props) => {
+          const {messageId,data} = props ?? {};
+
+          return  updateStatusApiV1AdminContactMessagesMessageIdPatch(messageId,data,requestOptions)
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateStatusApiV1AdminContactMessagesMessageIdPatchMutationResult = NonNullable<Awaited<ReturnType<typeof updateStatusApiV1AdminContactMessagesMessageIdPatch>>>
+    export type UpdateStatusApiV1AdminContactMessagesMessageIdPatchMutationBody = ContactStatusUpdate
+    export type UpdateStatusApiV1AdminContactMessagesMessageIdPatchMutationError = HTTPValidationError
+
+    /**
+ * @summary Update Status
+ */
+export const useUpdateStatusApiV1AdminContactMessagesMessageIdPatch = <TError = HTTPValidationError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateStatusApiV1AdminContactMessagesMessageIdPatch>>, TError,{messageId: string;data: ContactStatusUpdate}, TContext>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateStatusApiV1AdminContactMessagesMessageIdPatch>>,
+        TError,
+        {messageId: string;data: ContactStatusUpdate},
+        TContext
+      > => {
+
+      const mutationOptions = getUpdateStatusApiV1AdminContactMessagesMessageIdPatchMutationOptions(options);
+
+      return useMutation(mutationOptions, queryClient);
+    }
+    
+/**
+ * @summary Metrics
+ */
+export type metricsApiV1AdminMetricsGetResponse200 = {
+  data: MetricsOut
+  status: 200
+}
+
+export type metricsApiV1AdminMetricsGetResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type metricsApiV1AdminMetricsGetResponseSuccess = (metricsApiV1AdminMetricsGetResponse200) & {
+  headers: Headers;
+};
+export type metricsApiV1AdminMetricsGetResponseError = (metricsApiV1AdminMetricsGetResponse422) & {
+  headers: Headers;
+};
+
+export type metricsApiV1AdminMetricsGetResponse = (metricsApiV1AdminMetricsGetResponseSuccess | metricsApiV1AdminMetricsGetResponseError)
+
+export const getMetricsApiV1AdminMetricsGetUrl = (params: MetricsApiV1AdminMetricsGetParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/admin/metrics?${stringifiedParams}` : `/api/v1/admin/metrics`
+}
+
+export const metricsApiV1AdminMetricsGet = async (params: MetricsApiV1AdminMetricsGetParams, options?: RequestInit): Promise<metricsApiV1AdminMetricsGetResponse> => {
+  
+  return orvalRequest<metricsApiV1AdminMetricsGetResponse>(getMetricsApiV1AdminMetricsGetUrl(params),
+  {      
+    ...options,
+    method: 'GET'
+    
+    
+  }
+);}
+
+
+
+
+
+export const getMetricsApiV1AdminMetricsGetQueryKey = (params?: MetricsApiV1AdminMetricsGetParams,) => {
+    return [
+    `/api/v1/admin/metrics`, ...(params ? [params]: [])
+    ] as const;
+    }
+
+    
+export const getMetricsApiV1AdminMetricsGetQueryOptions = <TData = Awaited<ReturnType<typeof metricsApiV1AdminMetricsGet>>, TError = HTTPValidationError>(params: MetricsApiV1AdminMetricsGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof metricsApiV1AdminMetricsGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getMetricsApiV1AdminMetricsGetQueryKey(params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof metricsApiV1AdminMetricsGet>>> = ({ signal }) => metricsApiV1AdminMetricsGet(params, { signal, ...requestOptions });
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof metricsApiV1AdminMetricsGet>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type MetricsApiV1AdminMetricsGetQueryResult = NonNullable<Awaited<ReturnType<typeof metricsApiV1AdminMetricsGet>>>
+export type MetricsApiV1AdminMetricsGetQueryError = HTTPValidationError
+
+
+export function useMetricsApiV1AdminMetricsGet<TData = Awaited<ReturnType<typeof metricsApiV1AdminMetricsGet>>, TError = HTTPValidationError>(
+ params: MetricsApiV1AdminMetricsGetParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof metricsApiV1AdminMetricsGet>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof metricsApiV1AdminMetricsGet>>,
+          TError,
+          Awaited<ReturnType<typeof metricsApiV1AdminMetricsGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useMetricsApiV1AdminMetricsGet<TData = Awaited<ReturnType<typeof metricsApiV1AdminMetricsGet>>, TError = HTTPValidationError>(
+ params: MetricsApiV1AdminMetricsGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof metricsApiV1AdminMetricsGet>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof metricsApiV1AdminMetricsGet>>,
+          TError,
+          Awaited<ReturnType<typeof metricsApiV1AdminMetricsGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useMetricsApiV1AdminMetricsGet<TData = Awaited<ReturnType<typeof metricsApiV1AdminMetricsGet>>, TError = HTTPValidationError>(
+ params: MetricsApiV1AdminMetricsGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof metricsApiV1AdminMetricsGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Metrics
+ */
+
+export function useMetricsApiV1AdminMetricsGet<TData = Awaited<ReturnType<typeof metricsApiV1AdminMetricsGet>>, TError = HTTPValidationError>(
+ params: MetricsApiV1AdminMetricsGetParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof metricsApiV1AdminMetricsGet>>, TError, TData>>, request?: SecondParameter<typeof orvalRequest>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getMetricsApiV1AdminMetricsGetQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
  * @summary Health
  */
 export type healthHealthGetResponse200 = {
-  data: HealthHealthGet200
+  data: unknown
   status: 200
 }
     
@@ -2565,9 +4525,37 @@ export const getUpdateSessionApiV1SessionsSessionIdPatchResponseMock = (override
 
 export const getListAuditApiV1AdminAuditGetResponseMock = (overrideResponse: Partial< PageAuditOut > = {}): PageAuditOut => ({items: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({id: faker.string.uuid(), actor_id: faker.helpers.arrayElement([faker.string.uuid(),null,]), action: faker.string.alpha({length: {min: 10, max: 20}}), entity: faker.string.alpha({length: {min: 10, max: 20}}), entity_id: faker.helpers.arrayElement([faker.string.uuid(),null,]), outcome: faker.string.alpha({length: {min: 10, max: 20}}), ip: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}),null,]), created_at: `${faker.date.past().toISOString().split('.')[0]}Z`})), total: faker.number.int({min: undefined, max: undefined}), page: faker.number.int({min: undefined, max: undefined}), page_size: faker.number.int({min: undefined, max: undefined}), ...overrideResponse})
 
-export const getHealthHealthGetResponseMock = (): HealthHealthGet200 => ({
-        [faker.string.alphanumeric(5)]: faker.string.alpha({length: {min: 10, max: 20}})
+export const getSummaryApiV1AnalyticsSummaryGetResponseMock = (overrideResponse: Partial< SummaryOut > = {}): SummaryOut => ({today: {planned: faker.number.int({min: undefined, max: undefined}), completed: faker.number.int({min: undefined, max: undefined}), completion_rate: faker.number.float({min: undefined, max: undefined, fractionDigits: 2})}, week: {planned: faker.number.int({min: undefined, max: undefined}), completed: faker.number.int({min: undefined, max: undefined}), completion_rate: faker.number.float({min: undefined, max: undefined, fractionDigits: 2})}, streak_days: faker.number.int({min: undefined, max: undefined}), ...overrideResponse})
+
+export const getTrendApiV1AnalyticsTrendGetResponseMock = (overrideResponse: Partial< TrendOut > = {}): TrendOut => ({buckets: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({date: faker.date.past().toISOString().split('T')[0], planned: faker.number.int({min: undefined, max: undefined}), completed: faker.number.int({min: undefined, max: undefined})})), ...overrideResponse})
+
+export const getCategoriesApiV1AnalyticsCategoriesGetResponseMock = (overrideResponse: Partial< CategoryOut > = {}): CategoryOut => ({categories: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({category: faker.helpers.arrayElement(['study','work','sport','personal'] as const), minutes: faker.number.int({min: undefined, max: undefined})})), ...overrideResponse})
+
+export const getTimeApiV1AnalyticsTimeGetResponseMock = (overrideResponse: Partial< TimeOut > = {}): TimeOut => ({planned_minutes: faker.number.int({min: undefined, max: undefined}), actual_minutes: faker.number.int({min: undefined, max: undefined}), difference: faker.number.int({min: undefined, max: undefined}), missing_actual: faker.number.int({min: undefined, max: undefined}), by_category: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({category: faker.helpers.arrayElement(['study','work','sport','personal'] as const), planned_minutes: faker.number.int({min: undefined, max: undefined}), actual_minutes: faker.number.int({min: undefined, max: undefined})})), ...overrideResponse})
+
+export const getListNotificationsApiV1NotificationsGetResponseMock = (overrideResponse: Partial< NotificationPage > = {}): NotificationPage => ({items: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({id: faker.string.uuid(), session_id: faker.helpers.arrayElement([faker.string.uuid(),null,]), status: faker.helpers.arrayElement(['PENDING','SENT','EXPIRED','CANCELLED'] as const), channel: faker.string.alpha({length: {min: 10, max: 20}}), title: faker.string.alpha({length: {min: 10, max: 20}}), body: faker.string.alpha({length: {min: 10, max: 20}}), scheduled_for: `${faker.date.past().toISOString().split('.')[0]}Z`, sent_at: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`,null,]), read_at: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`,null,]), muted: faker.datatype.boolean(), email_status: faker.helpers.arrayElement([faker.helpers.arrayElement(['SKIPPED','SENT','FAILED'] as const),null,]), created_at: `${faker.date.past().toISOString().split('.')[0]}Z`})), total: faker.number.int({min: undefined, max: undefined}), page: faker.number.int({min: undefined, max: undefined}), page_size: faker.number.int({min: undefined, max: undefined}), unread_count: faker.number.int({min: undefined, max: undefined}), ...overrideResponse})
+
+export const getMarkReadApiV1NotificationsNotificationIdReadPatchResponseMock = (overrideResponse: Partial< NotificationOut > = {}): NotificationOut => ({id: faker.string.uuid(), session_id: faker.helpers.arrayElement([faker.string.uuid(),null,]), status: faker.helpers.arrayElement(['PENDING','SENT','EXPIRED','CANCELLED'] as const), channel: faker.string.alpha({length: {min: 10, max: 20}}), title: faker.string.alpha({length: {min: 10, max: 20}}), body: faker.string.alpha({length: {min: 10, max: 20}}), scheduled_for: `${faker.date.past().toISOString().split('.')[0]}Z`, sent_at: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`,null,]), read_at: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`,null,]), muted: faker.datatype.boolean(), email_status: faker.helpers.arrayElement([faker.helpers.arrayElement(['SKIPPED','SENT','FAILED'] as const),null,]), created_at: `${faker.date.past().toISOString().split('.')[0]}Z`, ...overrideResponse})
+
+export const getMarkAllReadApiV1NotificationsReadAllPostResponseMock = (): MarkAllReadApiV1NotificationsReadAllPost200 => ({
+        [faker.string.alphanumeric(5)]: faker.number.int({min: undefined, max: undefined})
       })
+
+export const getGetPreferencesApiV1NotificationsPreferencesGetResponseMock = (overrideResponse: Partial< NotificationPreferences > = {}): NotificationPreferences => ({in_app: faker.helpers.arrayElement([faker.datatype.boolean(), undefined]), email: faker.helpers.arrayElement([faker.datatype.boolean(), undefined]), ...overrideResponse})
+
+export const getUpdatePreferencesApiV1NotificationsPreferencesPatchResponseMock = (overrideResponse: Partial< NotificationPreferences > = {}): NotificationPreferences => ({in_app: faker.helpers.arrayElement([faker.datatype.boolean(), undefined]), email: faker.helpers.arrayElement([faker.datatype.boolean(), undefined]), ...overrideResponse})
+
+export const getHistoryApiV1ReportsHistoryGetResponseMock = (overrideResponse: Partial< PageReportOut > = {}): PageReportOut => ({items: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({id: faker.string.uuid(), type: faker.helpers.arrayElement(['TASKS','SESSIONS'] as const), target_user_id: faker.string.uuid(), from_at: `${faker.date.past().toISOString().split('.')[0]}Z`, to_at: `${faker.date.past().toISOString().split('.')[0]}Z`, locale: faker.string.alpha({length: {min: 10, max: 20}}), created_at: `${faker.date.past().toISOString().split('.')[0]}Z`})), total: faker.number.int({min: undefined, max: undefined}), page: faker.number.int({min: undefined, max: undefined}), page_size: faker.number.int({min: undefined, max: undefined}), ...overrideResponse})
+
+export const getSubmitContactApiV1ContactPostResponseMock = (overrideResponse: Partial< Message > = {}): Message => ({detail: faker.string.alpha({length: {min: 10, max: 20}}), code: faker.helpers.arrayElement([faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}),null,]), undefined]), ...overrideResponse})
+
+export const getListMessagesApiV1AdminContactMessagesGetResponseMock = (overrideResponse: Partial< ContactPage > = {}): ContactPage => ({items: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({id: faker.string.uuid(), name: faker.string.alpha({length: {min: 10, max: 20}}), email: faker.string.alpha({length: {min: 10, max: 20}}), subject: faker.string.alpha({length: {min: 10, max: 20}}), body: faker.string.alpha({length: {min: 10, max: 20}}), status: faker.helpers.arrayElement(['NEW','READ','REPLIED'] as const), created_at: `${faker.date.past().toISOString().split('.')[0]}Z`})), total: faker.number.int({min: undefined, max: undefined}), page: faker.number.int({min: undefined, max: undefined}), page_size: faker.number.int({min: undefined, max: undefined}), ...overrideResponse})
+
+export const getReadMessageApiV1AdminContactMessagesMessageIdGetResponseMock = (overrideResponse: Partial< ContactOut > = {}): ContactOut => ({id: faker.string.uuid(), name: faker.string.alpha({length: {min: 10, max: 20}}), email: faker.string.alpha({length: {min: 10, max: 20}}), subject: faker.string.alpha({length: {min: 10, max: 20}}), body: faker.string.alpha({length: {min: 10, max: 20}}), status: faker.helpers.arrayElement(['NEW','READ','REPLIED'] as const), created_at: `${faker.date.past().toISOString().split('.')[0]}Z`, ...overrideResponse})
+
+export const getUpdateStatusApiV1AdminContactMessagesMessageIdPatchResponseMock = (overrideResponse: Partial< ContactOut > = {}): ContactOut => ({id: faker.string.uuid(), name: faker.string.alpha({length: {min: 10, max: 20}}), email: faker.string.alpha({length: {min: 10, max: 20}}), subject: faker.string.alpha({length: {min: 10, max: 20}}), body: faker.string.alpha({length: {min: 10, max: 20}}), status: faker.helpers.arrayElement(['NEW','READ','REPLIED'] as const), created_at: `${faker.date.past().toISOString().split('.')[0]}Z`, ...overrideResponse})
+
+export const getMetricsApiV1AdminMetricsGetResponseMock = (overrideResponse: Partial< MetricsOut > = {}): MetricsOut => ({from_date: faker.date.past().toISOString().split('T')[0], to_date: faker.date.past().toISOString().split('T')[0], total_accounts: faker.number.int({min: undefined, max: undefined}), admins: faker.number.int({min: undefined, max: undefined}), users: faker.number.int({min: undefined, max: undefined}), active_accounts: faker.number.int({min: undefined, max: undefined}), blocked_accounts: faker.number.int({min: undefined, max: undefined}), new_registrations: faker.number.int({min: undefined, max: undefined}), active_users: faker.number.int({min: undefined, max: undefined}), tasks_created: faker.number.int({min: undefined, max: undefined}), sessions_planned: faker.number.int({min: undefined, max: undefined}), sessions_completed: faker.number.int({min: undefined, max: undefined}), completion_rate: faker.number.float({min: undefined, max: undefined, fractionDigits: 2}), ...overrideResponse})
 
 
 export const getRegisterApiV1AuthRegisterPostMockHandler = (overrideResponse?: UserOut | ((info: Parameters<Parameters<typeof http.post>[1]>[0]) => Promise<UserOut> | UserOut), options?: RequestHandlerOptions) => {
@@ -2836,14 +4824,212 @@ export const getListAuditApiV1AdminAuditGetMockHandler = (overrideResponse?: Pag
   }, options)
 }
 
-export const getHealthHealthGetMockHandler = (overrideResponse?: HealthHealthGet200 | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<HealthHealthGet200> | HealthHealthGet200), options?: RequestHandlerOptions) => {
-  return http.get('*/health', async (info) => {await delay(1000);
+export const getSummaryApiV1AnalyticsSummaryGetMockHandler = (overrideResponse?: SummaryOut | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<SummaryOut> | SummaryOut), options?: RequestHandlerOptions) => {
+  return http.get('*/api/v1/analytics/summary', async (info) => {await delay(1000);
   
     return new HttpResponse(JSON.stringify(overrideResponse !== undefined
     ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
-    : getHealthHealthGetResponseMock()),
+    : getSummaryApiV1AnalyticsSummaryGetResponseMock()),
       { status: 200,
         headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
+export const getTrendApiV1AnalyticsTrendGetMockHandler = (overrideResponse?: TrendOut | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<TrendOut> | TrendOut), options?: RequestHandlerOptions) => {
+  return http.get('*/api/v1/analytics/trend', async (info) => {await delay(1000);
+  
+    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getTrendApiV1AnalyticsTrendGetResponseMock()),
+      { status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
+export const getCategoriesApiV1AnalyticsCategoriesGetMockHandler = (overrideResponse?: CategoryOut | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<CategoryOut> | CategoryOut), options?: RequestHandlerOptions) => {
+  return http.get('*/api/v1/analytics/categories', async (info) => {await delay(1000);
+  
+    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getCategoriesApiV1AnalyticsCategoriesGetResponseMock()),
+      { status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
+export const getTimeApiV1AnalyticsTimeGetMockHandler = (overrideResponse?: TimeOut | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<TimeOut> | TimeOut), options?: RequestHandlerOptions) => {
+  return http.get('*/api/v1/analytics/time', async (info) => {await delay(1000);
+  
+    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getTimeApiV1AnalyticsTimeGetResponseMock()),
+      { status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
+export const getListNotificationsApiV1NotificationsGetMockHandler = (overrideResponse?: NotificationPage | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<NotificationPage> | NotificationPage), options?: RequestHandlerOptions) => {
+  return http.get('*/api/v1/notifications', async (info) => {await delay(1000);
+  
+    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getListNotificationsApiV1NotificationsGetResponseMock()),
+      { status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
+export const getMarkReadApiV1NotificationsNotificationIdReadPatchMockHandler = (overrideResponse?: NotificationOut | ((info: Parameters<Parameters<typeof http.patch>[1]>[0]) => Promise<NotificationOut> | NotificationOut), options?: RequestHandlerOptions) => {
+  return http.patch('*/api/v1/notifications/:notificationId/read', async (info) => {await delay(1000);
+  
+    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getMarkReadApiV1NotificationsNotificationIdReadPatchResponseMock()),
+      { status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
+export const getMarkAllReadApiV1NotificationsReadAllPostMockHandler = (overrideResponse?: MarkAllReadApiV1NotificationsReadAllPost200 | ((info: Parameters<Parameters<typeof http.post>[1]>[0]) => Promise<MarkAllReadApiV1NotificationsReadAllPost200> | MarkAllReadApiV1NotificationsReadAllPost200), options?: RequestHandlerOptions) => {
+  return http.post('*/api/v1/notifications/read-all', async (info) => {await delay(1000);
+  
+    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getMarkAllReadApiV1NotificationsReadAllPostResponseMock()),
+      { status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
+export const getGetPreferencesApiV1NotificationsPreferencesGetMockHandler = (overrideResponse?: NotificationPreferences | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<NotificationPreferences> | NotificationPreferences), options?: RequestHandlerOptions) => {
+  return http.get('*/api/v1/notifications/preferences', async (info) => {await delay(1000);
+  
+    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getGetPreferencesApiV1NotificationsPreferencesGetResponseMock()),
+      { status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
+export const getUpdatePreferencesApiV1NotificationsPreferencesPatchMockHandler = (overrideResponse?: NotificationPreferences | ((info: Parameters<Parameters<typeof http.patch>[1]>[0]) => Promise<NotificationPreferences> | NotificationPreferences), options?: RequestHandlerOptions) => {
+  return http.patch('*/api/v1/notifications/preferences', async (info) => {await delay(1000);
+  
+    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getUpdatePreferencesApiV1NotificationsPreferencesPatchResponseMock()),
+      { status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
+export const getExportTasksApiV1ReportsTasksGetMockHandler = (overrideResponse?: unknown | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<unknown> | unknown), options?: RequestHandlerOptions) => {
+  return http.get('*/api/v1/reports/tasks', async (info) => {await delay(1000);
+  if (typeof overrideResponse === 'function') {await overrideResponse(info); }
+    return new HttpResponse(null,
+      { status: 200,
+        
+      })
+  }, options)
+}
+
+export const getExportSessionsApiV1ReportsSessionsGetMockHandler = (overrideResponse?: unknown | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<unknown> | unknown), options?: RequestHandlerOptions) => {
+  return http.get('*/api/v1/reports/sessions', async (info) => {await delay(1000);
+  if (typeof overrideResponse === 'function') {await overrideResponse(info); }
+    return new HttpResponse(null,
+      { status: 200,
+        
+      })
+  }, options)
+}
+
+export const getHistoryApiV1ReportsHistoryGetMockHandler = (overrideResponse?: PageReportOut | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<PageReportOut> | PageReportOut), options?: RequestHandlerOptions) => {
+  return http.get('*/api/v1/reports/history', async (info) => {await delay(1000);
+  
+    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getHistoryApiV1ReportsHistoryGetResponseMock()),
+      { status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
+export const getSubmitContactApiV1ContactPostMockHandler = (overrideResponse?: Message | ((info: Parameters<Parameters<typeof http.post>[1]>[0]) => Promise<Message> | Message), options?: RequestHandlerOptions) => {
+  return http.post('*/api/v1/contact', async (info) => {await delay(1000);
+  
+    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getSubmitContactApiV1ContactPostResponseMock()),
+      { status: 201,
+        headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
+export const getListMessagesApiV1AdminContactMessagesGetMockHandler = (overrideResponse?: ContactPage | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<ContactPage> | ContactPage), options?: RequestHandlerOptions) => {
+  return http.get('*/api/v1/admin/contact-messages', async (info) => {await delay(1000);
+  
+    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getListMessagesApiV1AdminContactMessagesGetResponseMock()),
+      { status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
+export const getReadMessageApiV1AdminContactMessagesMessageIdGetMockHandler = (overrideResponse?: ContactOut | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<ContactOut> | ContactOut), options?: RequestHandlerOptions) => {
+  return http.get('*/api/v1/admin/contact-messages/:messageId', async (info) => {await delay(1000);
+  
+    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getReadMessageApiV1AdminContactMessagesMessageIdGetResponseMock()),
+      { status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
+export const getUpdateStatusApiV1AdminContactMessagesMessageIdPatchMockHandler = (overrideResponse?: ContactOut | ((info: Parameters<Parameters<typeof http.patch>[1]>[0]) => Promise<ContactOut> | ContactOut), options?: RequestHandlerOptions) => {
+  return http.patch('*/api/v1/admin/contact-messages/:messageId', async (info) => {await delay(1000);
+  
+    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getUpdateStatusApiV1AdminContactMessagesMessageIdPatchResponseMock()),
+      { status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
+export const getMetricsApiV1AdminMetricsGetMockHandler = (overrideResponse?: MetricsOut | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<MetricsOut> | MetricsOut), options?: RequestHandlerOptions) => {
+  return http.get('*/api/v1/admin/metrics', async (info) => {await delay(1000);
+  
+    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getMetricsApiV1AdminMetricsGetResponseMock()),
+      { status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
+export const getHealthHealthGetMockHandler = (overrideResponse?: unknown | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<unknown> | unknown), options?: RequestHandlerOptions) => {
+  return http.get('*/health', async (info) => {await delay(1000);
+  if (typeof overrideResponse === 'function') {await overrideResponse(info); }
+    return new HttpResponse(null,
+      { status: 200,
+        
       })
   }, options)
 }
@@ -2871,5 +5057,22 @@ export const getTodoMustMock = () => [
   getUpdateSessionApiV1SessionsSessionIdPatchMockHandler(),
   getDeleteSessionApiV1SessionsSessionIdDeleteMockHandler(),
   getListAuditApiV1AdminAuditGetMockHandler(),
+  getSummaryApiV1AnalyticsSummaryGetMockHandler(),
+  getTrendApiV1AnalyticsTrendGetMockHandler(),
+  getCategoriesApiV1AnalyticsCategoriesGetMockHandler(),
+  getTimeApiV1AnalyticsTimeGetMockHandler(),
+  getListNotificationsApiV1NotificationsGetMockHandler(),
+  getMarkReadApiV1NotificationsNotificationIdReadPatchMockHandler(),
+  getMarkAllReadApiV1NotificationsReadAllPostMockHandler(),
+  getGetPreferencesApiV1NotificationsPreferencesGetMockHandler(),
+  getUpdatePreferencesApiV1NotificationsPreferencesPatchMockHandler(),
+  getExportTasksApiV1ReportsTasksGetMockHandler(),
+  getExportSessionsApiV1ReportsSessionsGetMockHandler(),
+  getHistoryApiV1ReportsHistoryGetMockHandler(),
+  getSubmitContactApiV1ContactPostMockHandler(),
+  getListMessagesApiV1AdminContactMessagesGetMockHandler(),
+  getReadMessageApiV1AdminContactMessagesMessageIdGetMockHandler(),
+  getUpdateStatusApiV1AdminContactMessagesMessageIdPatchMockHandler(),
+  getMetricsApiV1AdminMetricsGetMockHandler(),
   getHealthHealthGetMockHandler()
 ]

@@ -18,6 +18,7 @@
     "makeAdmin": "Make admin",
     "makeUser": "Make user",
     "resetPassword": "Reset password",
+    "exportTasks": "Export tasks",
     "resetTitle": "Reset password",
     "newPassword": "New password",
     "passwordHint": "At least 8 characters. Existing sessions are revoked.",
@@ -41,5 +42,45 @@
     "time": "Time",
     "empty": "No audit entries match these filters.",
     "outcome": "Outcome"
+  },
+  "contact": {
+    "title": "Contact inbox",
+    "subtitle": "Messages submitted through the public contact form.",
+    "filterStatus": "Status",
+    "statuses": {
+      "NEW": "New",
+      "READ": "Read",
+      "REPLIED": "Replied"
+    },
+    "from": "From",
+    "subject": "Subject",
+    "received": "Received",
+    "empty": "No messages match these filters.",
+    "markRead": "Mark read",
+    "markReplied": "Mark replied",
+    "back": "Back to list",
+    "select": "Open"
+  },
+  "metrics": {
+    "title": "Service metrics",
+    "subtitle": "Aggregate counts for the selected period. No task or message content.",
+    "from": "From",
+    "to": "To",
+    "totalAccounts": "Total accounts",
+    "admins": "Admins",
+    "users": "Users",
+    "activeAccounts": "Active accounts",
+    "blockedAccounts": "Blocked accounts",
+    "newRegistrations": "New registrations",
+    "activeUsers": "Active users",
+    "tasksCreated": "Tasks created",
+    "sessionsPlanned": "Sessions planned",
+    "sessionsCompleted": "Sessions completed",
+    "completionRate": "Completion rate",
+    "health": "System health",
+    "healthy": "API and database are available",
+    "unhealthy": "Service unavailable",
+    "database": "Database",
+    "refresh": "Refresh"
   }
 }

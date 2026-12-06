@@ -11,7 +11,9 @@ This is a three-person, two-week MVP built with **OpenSpec**.
 - [x] Project plan and architecture documented
 - [x] OpenSpec proposals, specs, designs, and tasks for both changes
 - [x] `task-tracking-core` implemented (auth, users, tasks, schedule, audit, EN/RU)
-- [ ] `insights-and-admin` implemented (analytics, notifications, reports, contact, monitoring)
+- [x] `insights-and-admin` implemented (analytics, notifications, reports, contact, monitoring)
+- [x] Backend tests, frontend build, contract generation, and Playwright flows pass locally
+- [ ] Docker Compose / PostgreSQL / Mailhog smoke run (blocked locally: Docker daemon unavailable)
 
 ## Stack
 
@@ -22,7 +24,20 @@ This is a three-person, two-week MVP built with **OpenSpec**.
 | Frontend | React 19, Vite, TypeScript, TanStack Query, Tailwind CSS |
 | Auth | JWT access token + rotating httpOnly refresh cookie, argon2 |
 | Localization | English and Russian (i18next + server message catalogs) |
-| Email | Mailhog in development; wired in `insights-and-admin` |
+| Email | aiosmtplib + Jinja2 templates; Mailhog in development |
+| Analytics | On-demand SQL aggregates, Recharts |
+| Reports | CSV with UTF-8 BOM and spreadsheet-injection guard |
+
+## Features
+
+- Task and session tracking: plan what to do, then schedule concrete time blocks.
+- Reminders: one notification per planned session, rescheduled on move and cancelled on delete.
+- In-app inbox with unread badge, mark-one/mark-all read, and per-user email preferences.
+- Analytics: today/week totals, streak, daily completion trend, category split, planned vs actual minutes.
+- Reports: CSV exports for tasks and sessions, localized headers, and export history.
+- Admin: users, roles, status, password reset, task access, audit log, contact inbox, usage metrics.
+- Public contact form with validation and a simple in-process rate limit.
+- English and Russian UI and server messages; `/health` reports API and database status.
 
 ## Quick start with Docker
 
@@ -61,8 +76,18 @@ python -m app.seed
 uvicorn app.main:app --reload
 ```
 
-If PostgreSQL is not in Docker, point `DATABASE_URL` in `.env` at any
-PostgreSQL 16 instance.
+Run the reminder dispatcher in a second terminal:
+
+```bash
+cd backend
+python -m app.worker        # polls every REMINDER_POLL_SECONDS (default 30)
+```
+
+Alternatively set `RUN_REMINDER_DISPATCHER=true` to run the loop inside the API
+process (used by the Playwright suite). If PostgreSQL is not in Docker, point
+`DATABASE_URL` in `.env` at any PostgreSQL 16 instance. Email is off by default
+per user; enable it in **Notifications → Preferences**. Non-email settings live
+in `.env.example` (`SMTP_*`, `REMINDER_*`, `CONTACT_*`).
 
 ### Web
 
@@ -78,19 +103,20 @@ Vite proxies `/api` and `/health` to `http://localhost:8000`.
 
 ```bash
 cd backend
-python -m pytest -q          # 56 tests: auth, RBAC, tasks, scheduling, audit, i18n
+python -m pytest -q          # 76 tests: auth, RBAC, tasks, schedule, audit, insights, i18n
 ruff check app tests
 
 cd ../frontend
 npm run build                # tsc --noEmit + vite build
-npm run test:e2e             # Playwright happy path (needs a seeded, empty database)
+npm run test:e2e             # 3 Playwright flows; starts API and Vite itself
 ```
 
 The Playwright suite starts the API and Vite dev server itself when they are
-not already running. It expects the seeded admin account and no sessions in
-the current week, which is what CI gets from a fresh service container. To
-re-run it locally against the SQLite smoke database, clear `sessions` and
-`tasks` first or recreate `backend/e2e.db`.
+not already running, with `RUN_REMINDER_DISPATCHER=true` and a one-second poll.
+It expects the seeded accounts and an empty database. To re-run it locally
+against SQLite, recreate `backend/e2e.db` (`alembic upgrade head` then
+`python -m app.seed` with `DATABASE_URL=sqlite+aiosqlite:///./e2e.db`) and run
+the tests with the backend virtualenv on `PATH`.
 
 ## API contract
 

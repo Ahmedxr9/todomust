@@ -1,0 +1,23 @@
+{
+  "title": "Reports",
+  "subtitle": "Download your tracking data as a spreadsheet-ready CSV.",
+  "from": "From",
+  "to": "To",
+  "tasks": "Download tasks",
+  "sessions": "Download sessions",
+  "tasksHint": "One row per task created in the period, with localized headers.",
+  "sessionsHint": "One row per session overlapping the period.",
+  "history": "Export history",
+  "historyEmpty": "No exports yet.",
+  "type": "Type",
+  "types": {
+    "TASKS": "Tasks",
+    "SESSIONS": "Sessions"
+  },
+  "range": "Period",
+  "created": "Created",
+  "target": "User",
+  "downloading": "Preparing download…",
+  "failed": "Could not create the export.",
+  "page": "Page {{page}} of {{pages}}"
+}

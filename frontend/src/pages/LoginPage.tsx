@@ -7,7 +7,7 @@ import { useAuth } from "@/features/auth/AuthContext";
 import { ApiError } from "@/lib/api";
 
 export function LoginPage() {
-  const { t } = useTranslation("auth");
+  const { t } = useTranslation(["auth", "contact"]);
   const { status, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -90,6 +90,11 @@ export function LoginPage() {
 
         <p className="mt-4 text-center text-xs text-slate-400">
           Demo admin: admin@todomust.dev · admin12345
+        </p>
+        <p className="mt-2 text-center text-sm">
+          <Link to="/contact" className="font-medium text-brand-600 hover:text-brand-700">
+            {t("contact:title")}
+          </Link>
         </p>
       </div>
     </div>

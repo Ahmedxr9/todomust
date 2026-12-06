@@ -1,16 +1,29 @@
 import type {
+  AnalyticsSummary,
+  AppNotification,
   AuditEntry,
   Category,
+  CategoryMinutes,
+  ContactMessage,
+  ContactStatus,
+  HealthStatus,
   Locale,
+  Metrics,
+  NotificationPage,
+  NotificationPreferences,
   Page,
   Priority,
+  Report,
+  ReportType,
   Role,
   ScheduleResponse,
   Session,
   SessionStatus,
   Task,
   TaskStatus,
+  TimeBreakdown,
   TokenResponse,
+  TrendBucket,
   User,
 } from "./types";
 
@@ -267,4 +280,158 @@ export const api = {
   } = {}) {
     return request<Page<AuditEntry>>("/admin/audit", { query: params });
   },
+
+  // ---- analytics ----
+  analyticsSummary() {
+    return request<AnalyticsSummary>("/analytics/summary");
+  },
+
+  analyticsTrend(from: string, to: string) {
+    return request<{ buckets: TrendBucket[] }>("/analytics/trend", {
+      query: { from, to },
+    });
+  },
+
+  analyticsCategories(from: string, to: string) {
+    return request<{ categories: CategoryMinutes[] }>("/analytics/categories", {
+      query: { from, to },
+    });
+  },
+
+  analyticsTime(from: string, to: string) {
+    return request<TimeBreakdown>("/analytics/time", { query: { from, to } });
+  },
+
+  // ---- notifications ----
+  listNotifications(page = 1, pageSize = 20) {
+    return request<NotificationPage>("/notifications", {
+      query: { page, page_size: pageSize },
+    });
+  },
+
+  markNotificationRead(notificationId: string) {
+    return request<AppNotification>(`/notifications/${notificationId}/read`, {
+      method: "PATCH",
+    });
+  },
+
+  markAllNotificationsRead() {
+    return request<{ updated: number }>("/notifications/read-all", {
+      method: "POST",
+    });
+  },
+
+  getNotificationPreferences() {
+    return request<NotificationPreferences>("/notifications/preferences");
+  },
+
+  updateNotificationPreferences(payload: Partial<NotificationPreferences>) {
+    return request<NotificationPreferences>("/notifications/preferences", {
+      method: "PATCH",
+      body: payload,
+    });
+  },
+
+  // ---- reports ----
+  async downloadReport(
+    type: ReportType,
+    from: string,
+    to: string,
+    userId?: string,
+  ): Promise<void> {
+    const path = `/reports/${type === "TASKS" ? "tasks" : "sessions"}`;
+    const blob = await requestBlob(path, { from, to, user_id: userId });
+    saveBlob(blob, `todomust-${type.toLowerCase()}-${from}-${to}.csv`);
+  },
+
+  reportHistory(page = 1, pageSize = 20) {
+    return request<Page<Report>>("/reports/history", {
+      query: { page, page_size: pageSize },
+    });
+  },
+
+  // ---- contact ----
+  submitContact(payload: {
+    name: string;
+    email: string;
+    subject: string;
+    body: string;
+  }) {
+    return request<{ detail: string; code: string }>("/contact", {
+      method: "POST",
+      body: payload,
+      auth: false,
+    });
+  },
+
+  adminListContactMessages(params: {
+    status?: ContactStatus;
+    page?: number;
+    page_size?: number;
+  } = {}) {
+    return request<Page<ContactMessage>>("/admin/contact-messages", {
+      query: params,
+    });
+  },
+
+  adminGetContactMessage(messageId: string) {
+    return request<ContactMessage>(`/admin/contact-messages/${messageId}`);
+  },
+
+  adminUpdateContactMessage(messageId: string, status: ContactStatus) {
+    return request<ContactMessage>(`/admin/contact-messages/${messageId}`, {
+      method: "PATCH",
+      body: { status },
+    });
+  },
+
+  // ---- monitoring ----
+  health() {
+    return request<HealthStatus>("/health", { auth: false });
+  },
+
+  adminMetrics(from: string, to: string) {
+    return request<Metrics>("/admin/metrics", { query: { from, to } });
+  },
 };
+
+async function requestBlob(
+  path: string,
+  query: Record<string, string | number | undefined | null>,
+): Promise<Blob> {
+  const headers: Record<string, string> = {};
+  if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
+  let response = await fetch(`${PREFIX}${path}${buildQuery(query)}`, {
+    headers,
+    credentials: "include",
+  });
+  if (response.status === 401) {
+    const refreshed = await tryRefresh();
+    if (refreshed) {
+      response = await fetch(`${PREFIX}${path}${buildQuery(query)}`, {
+        headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
+        credentials: "include",
+      });
+    }
+  }
+  if (!response.ok) {
+    const data = await response.json().catch(() => null);
+    throw new ApiError(
+      response.status,
+      (data && (data.detail as string)) || "Request failed",
+      data?.code as string | undefined,
+    );
+  }
+  return response.blob();
+}
+
+function saveBlob(blob: Blob, filename: string): void {
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  URL.revokeObjectURL(url);
+}

@@ -3,7 +3,7 @@ from __future__ import annotations
 import uuid
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, Uuid
+from sqlalchemy import JSON, CheckConstraint, DateTime, ForeignKey, String, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base, TimestampMixin
@@ -25,6 +25,9 @@ class User(TimestampMixin, Base):
     locale: Mapped[str] = mapped_column(String(8), default="en", nullable=False)
     last_login_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
+    )
+    notification_prefs: Mapped[dict | None] = mapped_column(
+        JSON, default=lambda: {"in_app": True, "email": False}, nullable=True
     )
 
     refresh_tokens: Mapped[list[RefreshToken]] = relationship(
