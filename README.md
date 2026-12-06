@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # TodoMust
 
 Monitoring and analytics for planned tasks: enter what you intend to do,
@@ -214,3 +215,6 @@ Current changes:
 ## License
 
 Course project — not licensed for redistribution.
+=======
+# todomust
+>>>>>>> origin/ahmed
